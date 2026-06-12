@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Coordinate language-model training pipeline</title>
+  <desc id="desc">Text is tokenized, recursively folded into coordinates, predicted by a language model, and decoded exactly back to text.</desc>
+  <rect width="1200" height="360" fill="#f7f8fa"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#17212b">
+    <text x="60" y="58" font-size="26" font-weight="700">Lossless coordinate language modeling</text>
+    <text x="60" y="88" font-size="16" fill="#52606d">The model sees fewer atomic steps; the decoder preserves exact text semantics.</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="55" y="135" width="175" height="105" rx="6" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+    <text x="142" y="174" font-size="19" font-weight="700" fill="#17212b">Text corpus</text>
+    <text x="142" y="205" font-size="14" fill="#52606d">UTF-8 documents</text>
+
+    <rect x="285" y="135" width="175" height="105" rx="6" fill="#ffffff" stroke="#ca6b4f" stroke-width="2"/>
+    <text x="372" y="174" font-size="19" font-weight="700" fill="#17212b">BPE IDs</text>
+    <text x="372" y="205" font-size="14" fill="#52606d">shared baseline</text>
+
+    <rect x="515" y="135" width="175" height="105" rx="6" fill="#ffffff" stroke="#7a5c99" stroke-width="2"/>
+    <text x="602" y="168" font-size="19" font-weight="700" fill="#17212b">L1 and L2</text>
+    <text x="602" y="194" font-size="19" font-weight="700" fill="#17212b">coordinates</text>
+    <text x="602" y="220" font-size="14" fill="#52606d">recursive folds</text>
+
+    <rect x="745" y="135" width="175" height="105" rx="6" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+    <text x="832" y="174" font-size="19" font-weight="700" fill="#17212b">Causal LM</text>
+    <text x="832" y="205" font-size="14" fill="#52606d">predict coordinates</text>
+
+    <rect x="975" y="135" width="175" height="105" rx="6" fill="#ffffff" stroke="#ca6b4f" stroke-width="2"/>
+    <text x="1062" y="174" font-size="19" font-weight="700" fill="#17212b">Exact decode</text>
+    <text x="1062" y="205" font-size="14" fill="#52606d">normal text output</text>
+  </g>
+  <g stroke="#52606d" stroke-width="2" fill="none">
+    <path d="M230 188 H278"/>
+    <path d="M460 188 H508"/>
+    <path d="M690 188 H738"/>
+    <path d="M920 188 H968"/>
+  </g>
+  <g fill="#52606d">
+    <path d="M278 188 l-10 -6 v12 z"/>
+    <path d="M508 188 l-10 -6 v12 z"/>
+    <path d="M738 188 l-10 -6 v12 z"/>
+    <path d="M968 188 l-10 -6 v12 z"/>
+  </g>
+  <text x="602" y="300" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" fill="#17212b">Primary score: bits per original byte = tokens per byte x nats per token / ln(2)</text>
+</svg>

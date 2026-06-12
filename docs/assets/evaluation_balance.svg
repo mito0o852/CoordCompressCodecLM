@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+  <title id="title">Compression and learnability balance</title>
+  <desc id="desc">A representation wins only when its token reduction is larger than its increase in prediction difficulty.</desc>
+  <rect width="1200" height="350" fill="#f7f8fa"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#17212b">
+    <text x="55" y="56" font-size="26" font-weight="700">A shorter sequence is not automatically a better model</text>
+    <text x="55" y="86" font-size="16" fill="#52606d">Coordinate language modeling must improve the product of sequence length and predictive difficulty.</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="70" y="135" width="270" height="105" rx="6" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+    <text x="205" y="176" font-size="19" font-weight="700" fill="#17212b">Tokens per byte</text>
+    <text x="205" y="207" font-size="15" fill="#52606d">lower is better</text>
+
+    <text x="390" y="196" font-size="30" fill="#52606d">x</text>
+
+    <rect x="440" y="135" width="270" height="105" rx="6" fill="#ffffff" stroke="#ca6b4f" stroke-width="2"/>
+    <text x="575" y="176" font-size="19" font-weight="700" fill="#17212b">Nats per token</text>
+    <text x="575" y="207" font-size="15" fill="#52606d">learnability cost</text>
+
+    <text x="760" y="196" font-size="30" fill="#52606d">/ ln(2) =</text>
+
+    <rect x="865" y="135" width="270" height="105" rx="6" fill="#ffffff" stroke="#7a5c99" stroke-width="2"/>
+    <text x="1000" y="176" font-size="19" font-weight="700" fill="#17212b">Bits per byte</text>
+    <text x="1000" y="207" font-size="15" fill="#52606d">primary score</text>
+  </g>
+  <text x="600" y="294" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" fill="#17212b">Win condition: coordinate BPB &lt; baseline BPB on the same held-out original bytes</text>
+</svg>

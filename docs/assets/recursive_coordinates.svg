@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Recursive coordinate folding</title>
+  <desc id="desc">Adjacent BPE IDs are folded into layer one coordinates, then adjacent layer one coordinates are folded into layer two super-coordinates.</desc>
+  <rect width="1200" height="430" fill="#f7f8fa"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#17212b">
+    <text x="55" y="55" font-size="26" font-weight="700">Recursive levels</text>
+    <text x="55" y="84" font-size="16" fill="#52606d">Each coordinate has one stored inverse rule. Layers can therefore be expanded in reverse without ambiguity.</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">
+    <text x="92" y="147" font-size="15" fill="#52606d">BPE</text>
+    <g fill="#ffffff" stroke="#ca6b4f" stroke-width="2">
+      <rect x="160" y="118" width="90" height="50" rx="5"/><rect x="275" y="118" width="90" height="50" rx="5"/>
+      <rect x="390" y="118" width="90" height="50" rx="5"/><rect x="505" y="118" width="90" height="50" rx="5"/>
+      <rect x="620" y="118" width="90" height="50" rx="5"/><rect x="735" y="118" width="90" height="50" rx="5"/>
+      <rect x="850" y="118" width="90" height="50" rx="5"/><rect x="965" y="118" width="90" height="50" rx="5"/>
+    </g>
+    <g font-size="16" fill="#17212b">
+      <text x="205" y="149">81</text><text x="320" y="149">19</text><text x="435" y="149">81</text><text x="550" y="149">19</text>
+      <text x="665" y="149">42</text><text x="780" y="149">7</text><text x="895" y="149">42</text><text x="1010" y="149">7</text>
+    </g>
+
+    <text x="92" y="247" font-size="15" fill="#52606d">L1</text>
+    <g fill="#ffffff" stroke="#7a5c99" stroke-width="2">
+      <rect x="240" y="218" width="150" height="50" rx="5"/><rect x="430" y="218" width="150" height="50" rx="5"/>
+      <rect x="620" y="218" width="150" height="50" rx="5"/><rect x="810" y="218" width="150" height="50" rx="5"/>
+    </g>
+    <g font-size="16" fill="#17212b">
+      <text x="315" y="249">C4096</text><text x="505" y="249">C4096</text><text x="695" y="249">C4097</text><text x="885" y="249">C4097</text>
+    </g>
+
+    <text x="92" y="347" font-size="15" fill="#52606d">L2</text>
+    <g fill="#ffffff" stroke="#1f6f78" stroke-width="2">
+      <rect x="350" y="318" width="210" height="50" rx="5"/><rect x="640" y="318" width="210" height="50" rx="5"/>
+    </g>
+    <g font-size="16" fill="#17212b">
+      <text x="455" y="349">C8192</text><text x="745" y="349">C8193</text>
+    </g>
+  </g>
+  <g stroke="#52606d" stroke-width="1.7" fill="none">
+    <path d="M205 170 C205 198 315 190 315 214"/><path d="M320 170 C320 198 315 190 315 214"/>
+    <path d="M435 170 C435 198 505 190 505 214"/><path d="M550 170 C550 198 505 190 505 214"/>
+    <path d="M665 170 C665 198 695 190 695 214"/><path d="M780 170 C780 198 695 190 695 214"/>
+    <path d="M895 170 C895 198 885 190 885 214"/><path d="M1010 170 C1010 198 885 190 885 214"/>
+    <path d="M315 270 C315 298 455 290 455 314"/><path d="M505 270 C505 298 455 290 455 314"/>
+    <path d="M695 270 C695 298 745 290 745 314"/><path d="M885 270 C885 298 745 290 745 314"/>
+  </g>
+  <text x="600" y="408" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" fill="#52606d">Example reduction: 8 BPE tokens -> 4 L1 coordinates -> 2 L2 coordinates</text>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "representation": "coordinate",
+  "steps": 20000,
+  "batch_size": 16,
+  "learning_rate": 0.0005,
+  "weight_decay": 0.1,
+  "beta1": 0.9,
+  "beta2": 0.95,
+  "grad_clip": 1.0,
+  "eval_interval": 500,
+  "eval_batches": 24,
+  "save_interval": 5000,
+  "seed": 31,
+  "device": "auto",
+  "semantic_init": true,
+  "model": {
+    "context_length": 256,
+    "d_model": 256,
+    "n_heads": 8,
+    "n_layers": 6,
+    "dropout": 0.0
+  }
+}

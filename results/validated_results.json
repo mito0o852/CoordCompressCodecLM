@@ -1,0 +1,56 @@
+{
+  "format_version": 1,
+  "updated": "2026-06-12",
+  "results": [
+    {
+      "name": "Apache logs 10k coordinate preparation",
+      "status": "reproduced-in-this-repository",
+      "source": "local sample_data/apache_logs",
+      "documents": 10000,
+      "validation_documents": 500,
+      "validation_bytes": 118140,
+      "baseline_validation_tokens": 47860,
+      "coordinate_validation_tokens": 15431,
+      "coordinate_ratio": 0.32241955704137065,
+      "tokens_saved_percent": 67.75804429586294,
+      "coordinate_layers": 2,
+      "coordinate_nodes": 6641,
+      "exact_roundtrip": true
+    },
+    {
+      "name": "TinyStories 100k L2 16k",
+      "status": "archived-research-result",
+      "source": "roneneldan/TinyStories train 100k",
+      "validation_documents": 5000,
+      "validation_bytes": 1530030,
+      "baseline_validation_tokens": 404056,
+      "coordinate_validation_tokens": 206215,
+      "coordinate_ratio": 0.5103624250103946,
+      "tokens_saved_percent": 48.96375749896053,
+      "coordinate_nodes": 12198,
+      "exact_roundtrip": true
+    },
+    {
+      "name": "TinyStories 10k native paired LM",
+      "status": "archived-research-result",
+      "source": "roneneldan/TinyStories train 10k",
+      "baseline_bits_per_byte": 1.4320775281540732,
+      "coordinate_bits_per_byte": 1.4563195661308257,
+      "coordinate_bpb_change_percent": 1.692793195777071,
+      "baseline_validation_tokens": 209377,
+      "coordinate_validation_tokens": 132145,
+      "coordinate_ratio": 0.6311316894477475,
+      "tokens_saved_percent": 36.88683105522525,
+      "baseline_decoded_bytes_per_second": 277.42043322399854,
+      "coordinate_decoded_bytes_per_second": 298.25043018103827
+    },
+    {
+      "name": "TinyStories 100k random-generation throughput proxy",
+      "status": "archived-proxy-not-trained-quality",
+      "source": "roneneldan/TinyStories train 100k",
+      "baseline_estimated_decoded_bytes_per_second": 724.7515949234946,
+      "coordinate_estimated_decoded_bytes_per_second": 1192.0084690644846,
+      "coordinate_ratio": 0.5103624250103946
+    }
+  ]
+}
