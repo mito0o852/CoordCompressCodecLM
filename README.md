@@ -8,7 +8,7 @@ Train on fewer model-visible tokens. Decode exactly back to text. Measure the
 real efficiency gain with bits per original byte, not token-count optimism.
 
 <p>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0f766e"></a>
+  <a href="LICENSE"><img alt="License: Non-Commercial" src="https://img.shields.io/badge/license-non--commercial-0f766e"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2563eb">
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-reference%20LM-ee4c2c">
   <img alt="Exact decode" src="https://img.shields.io/badge/decode-exact-7c3aed">
@@ -316,4 +316,8 @@ training and generation vocabulary.
 
 ## License
 
-MIT
+CoordCompressCodecLM is released under the
+[CoordCompressCodec Non-Commercial License](LICENSE).
+
+Non-commercial use is permitted. Commercial use requires prior written
+permission from Moustapha Oumar.

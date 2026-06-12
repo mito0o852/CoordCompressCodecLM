@@ -5,6 +5,6 @@ type: software
 authors:
   - name: Moustapha
 repository-code: https://github.com/mito0o852/CoordCompressCodecLM
-license: MIT
+license: LicenseRef-CoordCompressCodec-NC-1.0
 version: 0.1.0
 date-released: 2026-06-12
