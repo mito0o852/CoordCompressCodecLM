@@ -3,6 +3,9 @@
 `validated_results.json` contains the small set of results suitable for public
 comparison.
 
+`math_synthetic_20k_600.json` records a local arithmetic-domain probe generated
+by `make_math_dataset.py`.
+
 Every entry has a status:
 
 - `reproduced-in-this-repository`: rerun with the clean implementation.

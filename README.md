@@ -215,6 +215,39 @@ The prepared tokenizer and universe are cached in the output directory.
 Subsequent training runs load them directly and never rebuild the coordinate
 vocabulary.
 
+## Synthetic Math Corpus
+
+Generate a structured arithmetic corpus:
+
+```bash
+python make_math_dataset.py \
+  --output artifacts/math_synthetic/math_20000.jsonl \
+  --count 20000 \
+  --allow-negative
+```
+
+Then prepare and train it with:
+
+```bash
+python prepare.py \
+  --input artifacts/math_synthetic/math_20000.jsonl \
+  --output artifacts/math_synthetic_prepared \
+  --base-vocab-size 2048 \
+  --coordinate-layers 2 \
+  --nodes-per-layer 4096
+
+python train.py \
+  --data artifacts/math_synthetic_prepared \
+  --config configs/math_local.json \
+  --representation coordinate \
+  --output checkpoints/math_coordinate
+```
+
+The first local 20k probe reached `63.4%` fewer validation tokens with exact
+roundtrip. At 600 small-model steps, coordinate BPB was `4.8%` worse than the
+baseline, which makes this a useful learnability stress test rather than a
+final win claim.
+
 ## Python API
 
 ```python
