@@ -1,18 +1,46 @@
+<div align="center">
+
 # CoordCompressCodecLM
 
-CoordCompressCodecLM is a research framework for training language models on
-lossless recursive coordinate tokens.
+### Lossless coordinate tokens for faster language-model training research.
 
-It asks a precise question:
+Train on fewer model-visible tokens. Decode exactly back to text. Measure the
+real efficiency gain with bits per original byte, not token-count optimism.
 
-```text
-Can a language model process fewer target tokens for the same original text
-without paying a larger predictive cost?
-```
+<p>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0f766e"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2563eb">
+  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-reference%20LM-ee4c2c">
+  <img alt="Exact decode" src="https://img.shields.io/badge/decode-exact-7c3aed">
+  <img alt="Coordinate tokens" src="https://img.shields.io/badge/tokens-recursive%20coordinates-0f766e">
+</p>
 
-The system learns a normal byte-level BPE tokenizer, recursively folds recurring
-token pairs into atomic coordinates, trains matched baseline and coordinate
-models, and decodes generated coordinates back to ordinary text.
+<strong>Compress the training sequence. Keep the original text recoverable.
+Test whether the model truly wins.</strong>
+
+</div>
+
+---
+
+CoordCompressCodecLM is a research framework for training and evaluating
+language models on lossless recursive coordinate tokens.
+
+It asks one precise question:
+
+> Can a model process fewer target tokens for the same original text without
+> paying a larger predictive cost?
+
+The system learns a normal byte-level BPE tokenizer, folds recurring token pairs
+into atomic coordinates, trains matched baseline and coordinate models, and
+decodes generated coordinates back to ordinary text.
+
+<table>
+  <tr>
+    <td><strong>67.8%</strong><br>token reduction on a 10k Apache-log preparation run</td>
+    <td><strong>49.0%</strong><br>token reduction in the TinyStories 100k L2 research gate</td>
+    <td><strong>Exact</strong><br>coordinate decode back to the original tokenizer IDs</td>
+  </tr>
+</table>
 
 ```text
 text -> BPE IDs -> L1 coordinates -> L2 coordinates -> language model
