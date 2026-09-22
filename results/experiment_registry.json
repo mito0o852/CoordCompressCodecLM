@@ -1,0 +1,144 @@
+{
+  "format_version": 1,
+  "updated": "2026-06-28",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "vram_gb": 12,
+    "pytorch": "2.11.0+cu128"
+  },
+  "model_config": {
+    "context_length": 256,
+    "d_model": 768,
+    "n_heads": 12,
+    "n_layers": 12,
+    "batch_size": 2,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.1,
+    "seed": 31
+  },
+  "aggregate_results": [
+    {
+      "name": "tinystories_100k_l2_1k_3_seed_replication",
+      "seeds": [31, 42, 123],
+      "baseline_bpb_mean": 0.9195015922505633,
+      "baseline_bpb_std": 0.002268609873338895,
+      "coordinate_bpb_mean": 0.9113118574681951,
+      "coordinate_bpb_std": 0.002505191460765968,
+      "coordinate_change_mean_percent": -0.8907121982013377,
+      "coordinate_change_std_percent": 0.04680967659326252,
+      "coordinate_ratio": 0.6536104977649385,
+      "tokens_saved_percent": 34.63895022350615,
+      "source": "results/seed_replication_tinystories_100k_l2_1k.md"
+    },
+    {
+      "name": "tinystories_100k_l2_1k_cosine_seed31",
+      "seed": 31,
+      "baseline_bpb": 0.8615620435091774,
+      "coordinate_bpb": 0.8460084192044243,
+      "coordinate_change_percent": -1.8052819784635132,
+      "coordinate_ratio": 0.6536104977649385,
+      "tokens_saved_percent": 34.63895022350615,
+      "lr_schedule": "1000-step warmup + cosine decay from 3e-4 to 3e-5",
+      "source": "results/lr_schedule_stress_test_tinystories_100k_l2_1k.md"
+    }
+  ],
+  "runs": [
+    {
+      "name": "tinystories_100k_baseline_100m_20k",
+      "representation": "baseline",
+      "artifact": "artifacts/tinystories_100k_l2_16k",
+      "checkpoint": "checkpoints/tinystories_100k_baseline_100m",
+      "steps": 20000,
+      "parameters": 91544064,
+      "validation_tokens": 1110484,
+      "nats_per_token": 2.494,
+      "bits_per_original_byte": 0.922,
+      "train_seconds": 1662.9
+    },
+    {
+      "name": "tinystories_100k_coordinate_140m_l2_16k_10k",
+      "representation": "coordinate",
+      "artifact": "artifacts/tinystories_100k_l2_16k",
+      "checkpoint": "checkpoints/tinystories_100k_coordinate_140m",
+      "steps": 10000,
+      "parameters": 140696064,
+      "validation_tokens": 522724,
+      "coordinate_ratio": 0.471,
+      "tokens_saved_percent": 52.9,
+      "nats_per_token": 7.195,
+      "bits_per_original_byte": 1.251,
+      "train_seconds": 1143.1
+    },
+    {
+      "name": "tinystories_100k_coordinate_104m_l2_4k_20k",
+      "representation": "coordinate",
+      "artifact": "artifacts/tinystories_100k_l2_4k",
+      "checkpoint": "checkpoints/tinystories_100k_coordinate_104m_l2_4k",
+      "steps": 20000,
+      "parameters": 104126976,
+      "validation_tokens": 624634,
+      "coordinate_ratio": 0.562,
+      "tokens_saved_percent": 43.8,
+      "nats_per_token": 4.802,
+      "bits_per_original_byte": 0.998,
+      "train_seconds": 1828.1
+    },
+    {
+      "name": "tinystories_100k_coordinate_95m_l2_1k_20k",
+      "representation": "coordinate",
+      "artifact": "artifacts/tinystories_100k_l2_1k",
+      "checkpoint": "checkpoints/tinystories_100k_coordinate_95m_l2_1k",
+      "steps": 20000,
+      "parameters": 94689792,
+      "validation_tokens": 725824,
+      "coordinate_ratio": 0.654,
+      "tokens_saved_percent": 34.6,
+      "nats_per_token": 3.784,
+      "bits_per_original_byte": 0.914,
+      "train_seconds": 1700.7,
+      "baseline_bpb_change_percent": -0.8
+    },
+    {
+      "name": "tinystories_100k_coordinate_98m_l2_2k_20k",
+      "representation": "coordinate",
+      "artifact": "artifacts/tinystories_100k_l2_2k",
+      "checkpoint": "checkpoints/tinystories_100k_coordinate_98m_l2_2k",
+      "steps": 20000,
+      "parameters": 97835520,
+      "validation_tokens": 676698,
+      "coordinate_ratio": 0.609,
+      "tokens_saved_percent": 39.1,
+      "nats_per_token": 4.181,
+      "bits_per_original_byte": 0.941,
+      "train_seconds": 1736.5,
+      "baseline_bpb_change_percent": 2.2
+    },
+    {
+      "name": "tinystories_500k_baseline_100m_40k",
+      "representation": "baseline",
+      "artifact": "artifacts/tinystories_500k_l2_1k",
+      "checkpoint": "checkpoints/tinystories_500k_baseline_100m",
+      "steps": 40000,
+      "parameters": 91544064,
+      "validation_tokens": 5715101,
+      "nats_per_token": 2.285171426842021,
+      "bits_per_original_byte": 0.8481970622156336,
+      "train_seconds_note": "Report undercounts total wall time because the run was resumed after an out-of-disk checkpoint failure."
+    },
+    {
+      "name": "tinystories_500k_coordinate_95m_l2_1k_40k",
+      "representation": "coordinate",
+      "artifact": "artifacts/tinystories_500k_l2_1k",
+      "checkpoint": "checkpoints/tinystories_500k_coordinate_95m_l2_1k",
+      "steps": 40000,
+      "parameters": 94689792,
+      "validation_tokens": 3731493,
+      "coordinate_ratio": 0.653,
+      "tokens_saved_percent": 34.7,
+      "nats_per_token": 3.500300788100805,
+      "bits_per_original_byte": 0.8482854649111989,
+      "train_seconds": 3372.8,
+      "baseline_bpb_change_percent": 0.01
+    }
+  ]
+}

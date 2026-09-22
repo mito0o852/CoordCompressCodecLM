@@ -1,0 +1,11 @@
+{
+  "nats_per_token": 2.770007139146122,
+  "bits_per_byte": 1.02343210880659,
+  "target_tokens": 1110483,
+  "original_bytes": 4336190,
+  "generation_tokens_per_second": 102.54300236944857,
+  "generation_bytes_per_second": 415.2991595962667,
+  "repeated_bigram_ratio": 0.21897810218978103,
+  "eos_reached": false,
+  "sample": " a new toy car that he wanted to help the little car. He wanted to help the toy car, but the car was there for him. He asked the little car to help him get his toy car and the little car went to help him. \n\nSo, the little boy went to tell his mom what the toy car said. His mom was very happy and said, \"Thank you for my car, little girl. You could play with my toy car.\" \n\nThe little boy and his mom went to the store. They played together and ran around, and the room was very dirty. They learned that day that day that day, the little boy and his mom had fun at the store. He felt happy and glad to have his mom. From that day on, the little boy"
+}

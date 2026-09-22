@@ -1,0 +1,11 @@
+{
+  "nats_per_token": 3.7839247932299527,
+  "bits_per_byte": 0.9137753904064896,
+  "target_tokens": 725823,
+  "original_bytes": 4336190,
+  "generation_tokens_per_second": 94.98624348542263,
+  "generation_bytes_per_second": 538.2553797507283,
+  "repeated_bigram_ratio": 0.16666666666666666,
+  "eos_reached": true,
+  "sample": " an enormous tree. It had many pieces of tree. The robot wanted to show it how to do it for itself. So he walked over to the tree and found the broken tree. \n\nThe robot was upset. The robot was not happy. The robot tried to help it, but it was too late. The bird was not hurt. It fell down to the tree. The robot was stuck in the tree.\n\nThe robot saw how strong the robot was, but it still had gone forever.\n"
+}

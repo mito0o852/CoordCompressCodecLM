@@ -1,0 +1,11 @@
+{
+  "nats_per_token": 3.7636941280440888,
+  "bits_per_byte": 0.9121179054225563,
+  "target_tokens": 3731492,
+  "original_bytes": 22213674,
+  "generation_tokens_per_second": 54.62995439312457,
+  "generation_bytes_per_second": 285.2897618307617,
+  "repeated_bigram_ratio": 0.06796116504854369,
+  "eos_reached": true,
+  "sample": " something new. It was bright and bright and soft. Then it looked like a rainbow. All the other side of the garden was besmering around it. It was so bright and the little!\n\nAfter a few minutes, the robot came running over. It started growing the robot's eyes. \"What's that?\" she asked. \n\nAs the robot's eyes widened, it shotted its wings. They laughed, shouted and shouted, two legs as it flew around the robot. \n\nEventually, the robot was back at a lake. It was a beautiful lake, it flew back up and down into the lake. The robot smiled, happy that it had gone.\n"
+}

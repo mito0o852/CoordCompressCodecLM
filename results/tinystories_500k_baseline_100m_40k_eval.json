@@ -1,0 +1,11 @@
+{
+  "nats_per_token": 2.285171426842021,
+  "bits_per_byte": 0.8481970622156336,
+  "target_tokens": 5715100,
+  "original_bytes": 22213674,
+  "generation_tokens_per_second": 103.16937859479478,
+  "generation_bytes_per_second": 428.72608438281384,
+  "repeated_bigram_ratio": 0.22935779816513763,
+  "eos_reached": true,
+  "sample": " a special toy. It was a red car with a stick and a big smile. The robot had a big smile and a pretty room.\n\nThe robot knew this toy car was only their friend. It could help the robot find its friend. So, the robot and the robot were together. They would make the robot look better and play together. \n\nThe robot said, \"You must always be kind and helpful.\" So, the robot and the robot, the robot, the robot became friends. The robot knew the robot and was happy to have their friend. The robot was happy and its friend. The robot was not sad anymore. The end.\n"
+}

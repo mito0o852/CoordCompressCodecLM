@@ -23,6 +23,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--resume-from", type=Path)
     parser.add_argument("--steps", type=int)
+    parser.add_argument("--seed", type=int)
     parser.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"))
     args = parser.parse_args()
 
@@ -31,6 +32,7 @@ def main() -> None:
         config,
         representation=args.representation,
         steps=args.steps if args.steps is not None else config.steps,
+        seed=args.seed if args.seed is not None else config.seed,
         device=args.device if args.device is not None else config.device,
     )
     trainer = LanguageModelTrainer(

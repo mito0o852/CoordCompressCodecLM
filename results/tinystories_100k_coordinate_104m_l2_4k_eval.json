@@ -1,0 +1,11 @@
+{
+  "nats_per_token": 5.315713892221549,
+  "bits_per_byte": 1.1047213771280278,
+  "target_tokens": 624633,
+  "original_bytes": 4336190,
+  "generation_tokens_per_second": 94.31075109539758,
+  "generation_bytes_per_second": 576.4744660706177,
+  "repeated_bigram_ratio": 0.031578947368421054,
+  "eos_reached": true,
+  "sample": " an old man playing with a ball. He found an old mane and told him that it made him very happy. Zoe's voice was sure that might be an even more special words.\n\nThe only had changed from the other man was the long journey. He carefully took the niceest of the ball. They built a big ball for more green grass. They were very still there. \n\nThe green man would find new friends. They would take his big, yellow ball. They would give them lots of food. He would remember how the good he was!\n"
+}

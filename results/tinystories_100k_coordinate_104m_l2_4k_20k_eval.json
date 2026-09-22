@@ -1,0 +1,11 @@
+{
+  "nats_per_token": 4.802159422584712,
+  "bits_per_byte": 0.9979935485747196,
+  "target_tokens": 624633,
+  "original_bytes": 4336190,
+  "generation_tokens_per_second": 47.534617084916825,
+  "generation_bytes_per_second": 281.9667058900748,
+  "repeated_bigram_ratio": 0.04081632653061224,
+  "eos_reached": true,
+  "sample": " an interesting box. It was the only one - it was full of fun things in life!\n\nSo the robot stepped into the room looking for something special and exciting. As it left it stopped by two small pieces. It was the biggest, most amazing thing she could ever find!\n"
+}

@@ -1,0 +1,11 @@
+{
+  "nats_per_token": 2.473333912219567,
+  "bits_per_byte": 0.9180381539787068,
+  "target_tokens": 5715100,
+  "original_bytes": 22213674,
+  "generation_tokens_per_second": 97.79170412516956,
+  "generation_bytes_per_second": 407.84447146776137,
+  "repeated_bigram_ratio": 0.06666666666666667,
+  "eos_reached": true,
+  "sample": " a box in the garden. Inside the flowers, there was a little girl named Lily. She was very excited to see what it was. She asked her mommy if she could keep the flowers in the garden. \n\nHer mommy said,\"That's the favorite animal! You are going to come to the store and take out all the toys. Now lets the flowers in the garden. \n\nLily was so happy that she got to pick up her toys and play with it all day long. When the sun began to set, the garden became even more exciting. She couldn't wait to see her friends playing with him again.\n"
+}

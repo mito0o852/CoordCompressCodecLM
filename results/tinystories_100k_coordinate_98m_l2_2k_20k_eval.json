@@ -1,0 +1,11 @@
+{
+  "nats_per_token": 4.1814992349345355,
+  "bits_per_byte": 0.9414396997441544,
+  "target_tokens": 676697,
+  "original_bytes": 4336190,
+  "generation_tokens_per_second": 98.05502412146552,
+  "generation_bytes_per_second": 593.2824186743217,
+  "repeated_bigram_ratio": 0.08403361344537816,
+  "eos_reached": true,
+  "sample": " an arm. It was in the kitchen of a box, but the little robot was very small. So the robot waited for someone to come and show everyone how strong the arm was.\n\nAt last, the robot began to shake. It fell into a big table and broke into pieces. Everyone was happy.\n\nThe people in the house was relieved. They thanked him and they ran home to get some food. The little boy was happy to help everyone. He showed everyone in the house so that they could get the arm out from each other. Everyone was happy to meet the moral of the story is that even the robot was more important than to make us a mess!\n"
+}

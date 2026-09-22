@@ -1,0 +1,11 @@
+{
+  "nats_per_token": 2.4941434632090895,
+  "bits_per_byte": 0.9215089983504904,
+  "target_tokens": 1110483,
+  "original_bytes": 4336190,
+  "generation_tokens_per_second": 95.98600332102735,
+  "generation_bytes_per_second": 353.34847472553196,
+  "repeated_bigram_ratio": 0.16279069767441862,
+  "eos_reached": false,
+  "sample": " a small boat. He wanted to go and see what was inside. He went to the sea and found a stick. He picked it up and put it in his pocket. He pretended it was going to be a beach.\n\nThe little pig jumped on his boat and the crab was very excited. He wanted to ride his boat in the pond. He had a big boat and a long tail that he used to move.\n\nThe little crab was very excited. He wanted to ride his boat, but he was too small. He said, \"No, I am a crab. I'm going to help you.\"\n\nThe little boy was sad, but he knew he could help. He went to his boat and started to pedal. He said, \"I can help"
+}

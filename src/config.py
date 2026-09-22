@@ -52,6 +52,9 @@ class TrainConfig:
         steps: Number of optimizer updates.
         batch_size: Number of sampled sequences per optimizer update.
         learning_rate: AdamW learning rate.
+        lr_schedule: Learning-rate schedule, either ``constant`` or ``cosine``.
+        warmup_steps: Linear warmup updates for cosine scheduling.
+        min_learning_rate: Final cosine learning rate floor.
         weight_decay: AdamW decoupled weight decay.
         beta1: First Adam moment coefficient.
         beta2: Second Adam moment coefficient.
@@ -69,6 +72,9 @@ class TrainConfig:
     steps: int = 2_000
     batch_size: int = 16
     learning_rate: float = 5e-4
+    lr_schedule: str = "constant"
+    warmup_steps: int = 0
+    min_learning_rate: float = 0.0
     weight_decay: float = 0.1
     beta1: float = 0.9
     beta2: float = 0.95
@@ -90,6 +96,14 @@ class TrainConfig:
             raise ValueError("steps and batch_size must be positive")
         if self.learning_rate <= 0:
             raise ValueError("learning_rate must be positive")
+        if self.lr_schedule not in {"constant", "cosine"}:
+            raise ValueError("lr_schedule must be 'constant' or 'cosine'")
+        if self.warmup_steps < 0:
+            raise ValueError("warmup_steps cannot be negative")
+        if self.min_learning_rate < 0:
+            raise ValueError("min_learning_rate cannot be negative")
+        if self.min_learning_rate > self.learning_rate:
+            raise ValueError("min_learning_rate cannot exceed learning_rate")
         if self.eval_interval < 1 or self.eval_batches < 1:
             raise ValueError("evaluation settings must be positive")
         if self.save_interval < 0:

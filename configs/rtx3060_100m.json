@@ -1,0 +1,23 @@
+{
+  "representation": "coordinate",
+  "steps": 1000,
+  "batch_size": 2,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.1,
+  "beta1": 0.9,
+  "beta2": 0.95,
+  "grad_clip": 1.0,
+  "eval_interval": 100,
+  "eval_batches": 8,
+  "save_interval": 500,
+  "seed": 31,
+  "device": "cuda",
+  "semantic_init": true,
+  "model": {
+    "context_length": 256,
+    "d_model": 768,
+    "n_heads": 12,
+    "n_layers": 12,
+    "dropout": 0.0
+  }
+}

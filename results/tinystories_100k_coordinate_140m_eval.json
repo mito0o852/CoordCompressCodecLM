@@ -1,0 +1,11 @@
+{
+  "nats_per_token": 7.195246956735075,
+  "bits_per_byte": 1.25136369094426,
+  "target_tokens": 522723,
+  "original_bytes": 4336190,
+  "generation_tokens_per_second": 48.08604500592155,
+  "generation_bytes_per_second": 335.7872973294861,
+  "repeated_bigram_ratio": 0.05194805194805195,
+  "eos_reached": true,
+  "sample": " many trees and worms and grass. The little boy did not see the pretty clothes and flowers from work. He slipped into the water with water and the bees. The people saw trees and and the people were filled with beautiful dress. \n\nThe worm thanked the little boy and continued the weird flower for the wonderful way. It was a great time of respect of the people who it had always ready to help people at the lake.\n"
+}

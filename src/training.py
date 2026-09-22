@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import math
 from pathlib import Path
 import random
 import time
@@ -105,6 +106,8 @@ class LanguageModelTrainer:
         )
         model = CausalTransformer(vocab_size, self.config.model).to(self.device)
         start_step = 0
+        previous_train_seconds = 0.0
+        previous_history: list[dict[str, float | int]] = []
         if resume_from is not None:
             checkpoint = ModelCheckpoint.load(
                 resume_from,
@@ -114,6 +117,20 @@ class LanguageModelTrainer:
                 raise ValueError("cannot resume a different representation")
             model.load_state_dict(checkpoint.model.state_dict())
             start_step = int(checkpoint.metadata["step"])
+            previous_report_path = Path(resume_from) / "report.json"
+            if previous_report_path.exists():
+                previous_report = json.loads(
+                    previous_report_path.read_text(encoding="utf-8")
+                )
+                previous_train_seconds = float(
+                    previous_report.get("train_seconds", 0.0)
+                )
+                previous_history = list(previous_report.get("history", []))
+            else:
+                previous_metrics = checkpoint.metadata.get("metrics", {})
+                previous_train_seconds = float(
+                    previous_metrics.get("elapsed_seconds", 0.0)
+                )
         elif (
             self.config.representation == "coordinate"
             and self.config.semantic_init
@@ -127,11 +144,14 @@ class LanguageModelTrainer:
             weight_decay=self.config.weight_decay,
         )
         self.output_dir.mkdir(parents=True, exist_ok=True)
-        history: list[dict[str, float | int]] = []
+        history: list[dict[str, float | int]] = previous_history.copy()
         started = time.perf_counter()
         model.train()
 
         for step in range(start_step + 1, self.config.steps + 1):
+            learning_rate = _learning_rate_for_step(self.config, step)
+            for group in optimizer.param_groups:
+                group["lr"] = learning_rate
             x, y = _random_batch(
                 train_stream,
                 batch_size=self.config.batch_size,
@@ -165,7 +185,12 @@ class LanguageModelTrainer:
                     "step": step,
                     "train_loss": float(loss.detach().cpu()),
                     "validation_loss": validation_loss,
-                    "elapsed_seconds": time.perf_counter() - started,
+                    "learning_rate": learning_rate,
+                    "elapsed_seconds": (
+                        previous_train_seconds
+                        + time.perf_counter()
+                        - started
+                    ),
                 }
                 history.append(record)
                 print(
@@ -191,7 +216,7 @@ class LanguageModelTrainer:
                     metrics=latest,
                 )
 
-        train_seconds = time.perf_counter() - started
+        train_seconds = previous_train_seconds + time.perf_counter() - started
         final_evaluation = evaluate_model(
             model,
             corpus=self.corpus,
@@ -439,3 +464,18 @@ def _random_batch(
         device=device,
     )
     return x, y
+
+
+def _learning_rate_for_step(config: TrainConfig, step: int) -> float:
+    """Return the optimizer learning rate for a 1-indexed update."""
+
+    if config.lr_schedule == "constant":
+        return config.learning_rate
+    if config.warmup_steps > 0 and step <= config.warmup_steps:
+        return config.learning_rate * step / config.warmup_steps
+    decay_steps = max(1, config.steps - config.warmup_steps)
+    progress = min(1.0, max(0.0, (step - config.warmup_steps) / decay_steps))
+    cosine = 0.5 * (1.0 + math.cos(math.pi * progress))
+    return config.min_learning_rate + (
+        config.learning_rate - config.min_learning_rate
+    ) * cosine

@@ -1,0 +1,5 @@
+corpus,coordinate_setting,baseline_validation_tokens,coordinate_validation_tokens,token_ratio,tokens_saved_percent,exact_roundtrip
+TinyStories 100k,L2 1k/layer,1110484,725824,0.6536104977649385,34.63895022350615,yes
+TinyStories 500k,L2 1k/layer,5715101,3731493,0.6529181199072422,34.70818800927577,yes
+TinyStories 100k,L2 2k/layer,1110484,676698,0.6093721296299631,39.06278703700369,yes
+TinyStories 500k,L2 2k/layer,5715101,3476883,0.6083697287753244,39.16302712246756,yes
