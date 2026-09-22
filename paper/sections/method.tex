@@ -1,0 +1,91 @@
+\section{Method}
+
+\subsection{Baseline Token Stream}
+
+Let a corpus $D$ be encoded by a byte-level BPE tokenizer into a token sequence
+\[
+x = (x_1, x_2, \ldots, x_n), \qquad x_i \in V_{\mathrm{BPE}}.
+\]
+The baseline language model is a causal Transformer trained to predict $x_t$ from $x_{<t}$. Its validation objective is ordinary next-token cross entropy over BPE token IDs.
+
+\subsection{Coordinate Token Construction}
+
+A coordinate token is a new symbol that stores an ordered pair of earlier symbols. At layer 1, the children are BPE tokens. At later layers, the children may be BPE tokens or lower-layer coordinates. For example,
+\[
+C_{4096} \rightarrow (81, 19), \qquad
+C_{8192} \rightarrow (C_{4096}, C_{4096}).
+\]
+The encoder counts adjacent pairs in the current stream, selects frequent pairs under a fixed node budget, assigns each accepted pair a coordinate ID, and replaces non-overlapping occurrences left to right. This produces a shorter stream. The procedure can be repeated for another layer, yielding an L2 coordinate stream.
+
+\begin{figure}[t]
+\centering
+\[
+\begin{array}{ccccc}
+&& C_{8192} && \\
+& \swarrow && \searrow & \\
+C_{4096} &&&& C_{4096} \\
+\swarrow && \searrow && \swarrow \quad \searrow \\
+81 && 19 && 81 \quad 19
+\end{array}
+\]
+\caption{Example recursive coordinate expansion. Higher-layer coordinates expand into earlier coordinates or base BPE token IDs until all leaves are original BPE tokens.}
+\label{fig:coordinate-tree}
+\end{figure}
+
+The candidate selection procedure is deterministic:
+\begin{verbatim}
+build_coordinate_vocab(stream, nodes_per_layer, layers):
+    universe = {}
+    current = stream
+    for layer in 1..layers:
+        counts = count_adjacent_pairs(current)
+        pairs = filter_by_min_count_and_selection_split(counts)
+        pairs = sort_by_frequency_then_id(pairs)
+        for pair in first nodes_per_layer pairs:
+            universe[new_coordinate_id()] = pair
+        current = compress_sequence(current, universe_for_layer)
+    return universe, current
+\end{verbatim}
+
+Compression scans left to right and replaces selected non-overlapping pairs:
+\begin{verbatim}
+compress_sequence(stream, layer_rules):
+    output = []
+    i = 0
+    while i < len(stream):
+        if i + 1 < len(stream) and (stream[i], stream[i+1]) in layer_rules:
+            output.append(layer_rules[(stream[i], stream[i+1])])
+            i += 2
+        else:
+            output.append(stream[i])
+            i += 1
+    return output
+\end{verbatim}
+
+\subsection{Recursive Expansion and Losslessness}
+
+The key invariant is that every coordinate token has a deterministic expansion tree ending in original BPE tokens. Expansion is therefore recursive:
+\begin{verbatim}
+expand_coordinate_token(token, universe):
+    if token is a BPE token:
+        return [token]
+    left, right = universe[token]
+    return expand_coordinate_token(left, universe)
+         + expand_coordinate_token(right, universe)
+
+expand_coordinate_sequence(stream, universe):
+    output = []
+    for token in stream:
+        output.extend(expand_coordinate_token(token, universe))
+    return output
+\end{verbatim}
+
+Because a layer-$k$ coordinate only points to symbols from earlier layers, the coordinate graph is acyclic. By induction over layers, expanding the compressed stream recovers the original BPE sequence exactly. The byte-level BPE tokenizer then decodes the recovered IDs back to text.
+
+\subsection{Coordinate Budgets}
+
+The experiments vary the L2 coordinate budget while keeping the main model architecture fixed. The tested L2 settings are 1k, 2k, 4k, and 16k nodes per layer. Larger budgets reduce sequence length more aggressively, but they also increase vocabulary size and create rarer, denser prediction targets. The best current setting is L2 1k: it saves about one third of validation tokens while preserving or improving BPB in the tested regimes.
+
+\subsection{Training Objective}
+
+Both baseline and coordinate models use standard next-token cross entropy. The baseline predicts BPE IDs; the coordinate model predicts coordinate-stream IDs. Their raw losses are not directly comparable because a coordinate target can represent multiple original BPE tokens and more original bytes. Thus, a coordinate validation loss around 4 nats/token is not automatically worse than a baseline loss around 2 nats/token. The fair comparison is byte-normalized BPB, defined in the next section.

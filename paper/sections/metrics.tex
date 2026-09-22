@@ -1,0 +1,27 @@
+\section{Metrics}
+
+\subsection{Token Compression Ratio}
+
+Let $N_{\mathrm{BPE}}$ be the number of validation targets in the baseline BPE stream and $N_{\mathrm{coord}}$ the number of validation targets after coordinate compression. The coordinate token ratio is
+\[
+r = \frac{N_{\mathrm{coord}}}{N_{\mathrm{BPE}}},
+\]
+and the token saving is $1-r$. On TinyStories 100k, L2 1k has $r=0.6536$, saving 34.6\% of validation tokens. On TinyStories 500k, the same setting saves 34.7\%.
+
+\subsection{Bits Per Original Byte}
+
+The primary quality metric is bits per original byte:
+\[
+\mathrm{BPB} =
+\frac{\ell_{\mathrm{nats/token}} \cdot N_{\mathrm{targets}}}
+     {N_{\mathrm{bytes}} \cdot \ln 2}.
+\]
+Here $\ell_{\mathrm{nats/token}}$ is validation cross entropy over the model-visible stream, $N_{\mathrm{targets}}$ is the number of validation targets in that stream, and $N_{\mathrm{bytes}}$ is the original validation byte count before coordinate compression. Lower BPB is better.
+
+This normalization is essential. It compares how many bits the model assigns per byte of the original text, not per token of whichever representation it happened to predict.
+
+\subsection{Convergence and Throughput}
+
+We report BPB as a function of optimizer step and wall-clock time. We also compute the first step and time at which each run crosses BPB thresholds 1.20, 1.10, 1.00, 0.95, and 0.922. These thresholds help distinguish final quality from time-to-quality.
+
+Runtime metrics include training seconds, approximate original bytes per update, and known interruptions. The TinyStories 500k baseline run was resumed after a disk-full checkpoint failure, so its reported training time undercounts full wall-clock time and should not be used as a clean timing comparison.

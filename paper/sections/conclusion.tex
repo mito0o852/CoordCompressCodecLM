@@ -1,0 +1,7 @@
+\section{Conclusion}
+
+Recursive coordinate tokens provide a lossless way to shorten language-model training sequences above an existing byte-level BPE tokenizer. In the best tested setting, L2 1k, the representation saves about one third of validation tokens while matching or improving BPB on TinyStories experiments. The 100k three-seed result shows a consistent 0.89\% mean BPB improvement, and the 500k result shows near parity with 34.7\% fewer validation tokens.
+
+The method is not yet a complete efficiency win. Larger coordinate vocabularies hurt BPB, and current constant-LR runs do not show faster wall-clock convergence. The main scientific result is therefore a balanced one: moderate recursive coordinate compression can preserve byte-normalized modeling quality while substantially shortening the target stream, but the best coordinate budget and training recipe matter.
+
+The next step is broader validation on non-TinyStories datasets, repeated scheduled seeds, larger training budgets, and model-aware coordinate selection that accounts for predictability as well as frequency.

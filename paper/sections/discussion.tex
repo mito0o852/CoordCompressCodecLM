@@ -1,0 +1,13 @@
+\section{Discussion}
+
+\paragraph{Why coordinate loss can be higher.}
+Coordinate raw loss is measured per coordinate target, not per original BPE token. A coordinate token can represent multiple lower-level tokens and more original bytes. The coordinate vocabulary is also larger. Therefore, a coordinate loss around 4 nats/token and a baseline loss around 2 nats/token are not in the same units of useful work. BPB converts both losses back to the original byte denominator.
+
+\paragraph{Why L2 1k is the current sweet spot.}
+L2 1k appears to provide enough compression to reduce sequence length substantially without making the prediction problem too sparse. Larger L2 budgets produce shorter streams, but their coordinate targets are rarer and denser. The model pays for this through harder classification and a larger softmax.
+
+\paragraph{Why larger budgets fail.}
+The L2 2k, 4k, and 16k results show a compression-predictability frontier. As more pairs are folded, the stream contains more specialized symbols. These symbols may occur too rarely for a 100M-parameter model and the available training budget to learn well. This suggests that coordinate selection should eventually become model-aware rather than frequency-only.
+
+\paragraph{Why compression scaling matters.}
+The token savings for L2 1k and L2 2k are stable from 100k to 500k TinyStories documents. This makes the method easier to reason about: the coordinate vocabulary has already captured recurring local structure by 100k documents. The remaining research question is not whether the representation compresses, but whether models can exploit the representation across datasets, scales, and schedules.

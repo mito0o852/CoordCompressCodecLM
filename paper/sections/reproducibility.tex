@@ -1,0 +1,7 @@
+\section{Reproducibility}
+
+The paper draft is based on the CoordCompressCodecLM repository on branch \texttt{research-findings}, commit \texttt{0879187}. The experiment registry is stored in \texttt{results/experiment\_registry.json}; run summaries and Obsidian research notes are stored under \texttt{results/} and \texttt{Obsidian/}.
+
+The main random seeds are 31, 42, and 123. The main TinyStories 100k seed-replication artifact is \texttt{artifacts/tinystories\_100k\_l2\_1k}. The 500k comparison uses \texttt{artifacts/tinystories\_500k\_l2\_1k}. The primary logged metrics are raw validation nats/token, validation target count, original validation byte count, BPB, parameter count, training seconds, and caveats.
+
+All claims in the main results tables should be traceable to saved CSV, JSON, or Markdown logs. In particular, Table~\ref{tab:seed-replication} traces to \texttt{Obsidian/data/seed\_replication\_100k\_l2\_1k.csv}; the aggregate registry stores the 3-seed mean, schedule result, and 500k result.

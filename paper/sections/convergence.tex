@@ -1,0 +1,40 @@
+\section{Convergence and Time-to-Threshold}
+
+Coordinate compression has a plausible computational advantage: each model-visible token corresponds to more original text. With context length 256 and batch size 2, each update consumes 512 model-visible tokens. Using validation bytes per visible token as an estimate, the baseline covers about 1,999 original bytes per update, while TinyStories 100k L2 1k covers about 3,059 original bytes per update.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+System & Bytes/visible token & Original bytes/update & Approx. original bytes/sec \\
+\midrule
+Baseline BPE & 3.905 & 1,999 & 24,045 \\
+Coordinate L2 1k & 5.974 & 3,059 & 35,972 \\
+Coordinate L2 2k & 6.408 & 3,281 & 37,787 \\
+Coordinate L2 4k & 6.942 & 3,554 & 38,885 \\
+\bottomrule
+\end{tabular}
+\caption{Estimated original-text coverage per optimizer update on TinyStories 100k.}
+\label{tab:coverage}
+\end{table}
+
+However, this coverage advantage has not yet translated into clearly faster wall-clock convergence. Table~\ref{tab:thresholds} reports threshold crossings from the constant-LR 100k runs.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lll}
+\toprule
+BPB threshold & Baseline BPE & Coordinate L2 1k \\
+\midrule
+$\leq 1.20$ & 3.8k steps / 317s & 4.6k steps / 390s \\
+$\leq 1.10$ & 6.3k / 525s & 7.3k / 619s \\
+$\leq 1.00$ & 11.9k / 990s & 12.0k / 1019s \\
+$\leq 0.95$ & 15.5k / 1289s & 16.0k / 1360s \\
+$\leq 0.922$ & Final eval only & 19.4k / 1650s \\
+\bottomrule
+\end{tabular}
+\caption{Time-to-threshold comparison on TinyStories 100k constant-LR runs. Coordinate compression does not yet show faster wall-clock convergence to the same BPB thresholds.}
+\label{tab:thresholds}
+\end{table}
+
+The current interpretation is that the representation-level argument is real, but the modeling cost is also real. Coordinate tokens expose more original text per update, yet they are harder targets and require a larger vocabulary. Better schedules, output factorization, mixed precision, and model-aware coordinate selection may be needed before the sequence-length reduction becomes a clean wall-clock speedup.

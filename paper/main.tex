@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{url}
+
+\title{Lossless Recursive Coordinate Tokens for Shorter Language-Model Training Sequences}
+\author{Mito \\ CoordCompressCodecLM}
+\date{Draft of \today}
+
+\newcommand{\pipelinebox}[1]{\fbox{\begin{minipage}{0.13\linewidth}\centering #1\end{minipage}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/method}
+\input{sections/metrics}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/convergence}
+\input{sections/discussion}
+\input{sections/limitations}
+\input{sections/reproducibility}
+\input{sections/conclusion}
+
+\appendix
+\input{sections/appendix}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

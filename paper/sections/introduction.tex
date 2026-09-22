@@ -1,0 +1,30 @@
+\section{Introduction}
+
+Language-model training cost is strongly shaped by sequence length. Longer token streams increase the number of model targets, the number of positions processed by attention, and the number of optimization steps required to expose the model to a fixed amount of source text. Tokenization is often treated as a fixed preprocessing decision, but it is also a modeling interface: it determines which symbolic units the model predicts and how many targets are required to cover a document.
+
+This paper studies a reversible alternative representation for language-model training. Starting from a byte-level BPE stream, we replace frequent adjacent token pairs with new coordinate tokens. Each coordinate token records an exact expansion into two earlier symbols. Because coordinate construction is recursive, a higher-layer coordinate can expand into lower-layer coordinates, which themselves expand until the original BPE sequence is recovered. The representation therefore shortens the model-visible sequence without discarding text.
+
+The central tension is that shorter sequences are not automatically better. A coordinate token can cover more original bytes than a BPE token, so each context window and optimizer update may expose the model to more original text. However, coordinate tokens are also denser prediction targets. They enlarge the vocabulary, increase embedding and output-head parameters, and may be harder to predict. A coordinate model can therefore have a higher raw token loss while having equal or better byte-normalized predictive efficiency.
+
+We evaluate this tradeoff with matched Transformer language models on TinyStories \cite{eldan2023tinystories}. Our primary metric is bits per original byte (BPB), computed from validation loss, the number of model-visible target tokens, and the original validation byte denominator. This metric lets ordinary BPE and coordinate-token models be compared on the same original text.
+
+The paper makes four contributions. First, it describes recursive coordinate tokens as a lossless training representation above a byte-level BPE tokenizer. Second, it gives a byte-normalized evaluation protocol for comparing baseline and compressed streams. Third, it reports that the best tested coordinate setting, L2 1k, reduces validation sequence length by 34.6--34.7\% while preserving or slightly improving BPB in the current TinyStories regimes. Fourth, it reports negative results: larger coordinate vocabularies compress more but perform worse, and wall-clock convergence speedup is not yet demonstrated.
+
+\begin{figure}[t]
+\centering
+\pipelinebox{Text}
+$\rightarrow$
+\pipelinebox{BPE IDs}
+$\rightarrow$
+\pipelinebox{Coordinate folding}
+$\rightarrow$
+\pipelinebox{Coordinate LM}
+$\rightarrow$
+\pipelinebox{Recursive expansion}
+$\rightarrow$
+\pipelinebox{Text}
+\caption{Coordinate compression changes the model-visible language while preserving an exact inverse path to the original BPE stream and decoded text.}
+\label{fig:pipeline}
+\end{figure}
+
+Our results suggest that lossless coordinate compression can reduce language-model training sequence length substantially while preserving byte-normalized modeling quality, but also reveal an important tradeoff between compression ratio and prediction difficulty.

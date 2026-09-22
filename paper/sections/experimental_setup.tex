@@ -1,0 +1,44 @@
+\section{Experimental Setup}
+
+\subsection{Hardware and Software}
+
+All reported runs were conducted on a single NVIDIA GeForce RTX 3060 with 12 GB of VRAM. The experiment registry records PyTorch 2.11.0+cu128. Batch size and context length were chosen to fit this hardware.
+
+\subsection{Model Architecture}
+
+The main models are causal Transformer language models with 12 layers, 12 attention heads, model width 768, context length 256, and batch size 2. The baseline model has 91.5M parameters. The L2 1k coordinate model has 94.7M parameters because the coordinate vocabulary adds embedding and output-head rows.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Architecture & Causal Transformer LM \\
+Layers & 12 \\
+Attention heads & 12 \\
+Model width & 768 \\
+Context length & 256 \\
+Batch size & 2 \\
+Baseline parameters & 91.5M \\
+Coordinate L2 1k parameters & 94.7M \\
+Optimizer & AdamW \\
+Default learning rate & $3\times10^{-4}$ \\
+Weight decay & 0.1 \\
+\bottomrule
+\end{tabular}
+\caption{Main model and optimization settings.}
+\label{tab:setup}
+\end{table}
+
+\subsection{Data}
+
+The current experiments use TinyStories. The 100k subset is used for controlled sweeps and seed replication. The 500k subset tests whether the compression ratio and BPB behavior persist at a larger preparation and training scale.
+
+\subsection{Training Configurations}
+
+The main 100k seed-replication study trains each model for 20k optimizer steps with constant learning rate $3\times10^{-4}$. The learning-rate schedule stress test uses seed 31, 1k warmup steps, and cosine decay from $3\times10^{-4}$ to $3\times10^{-5}$. The 500k comparison trains matched baseline and L2 1k coordinate models for 40k steps.
+
+\subsection{Compared Systems}
+
+The primary comparison is baseline BPE versus coordinate L2 1k. Additional coordinate sweeps evaluate L2 2k, L2 4k, and L2 16k to test whether more aggressive compression improves or harms BPB.

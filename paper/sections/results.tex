@@ -1,0 +1,106 @@
+\section{Results}
+
+\subsection{Main 100k Three-Seed Result}
+
+The strongest current evidence is the TinyStories 100k L2 1k seed replication. Coordinate compression improves BPB for all three tested seeds while reducing validation sequence length by 34.6\%.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Seed & Baseline BPB & Coordinate BPB & Relative change \\
+\midrule
+31 & 0.921509 & 0.913775 & -0.839\% \\
+42 & 0.917040 & 0.908767 & -0.902\% \\
+123 & 0.919955 & 0.911393 & -0.931\% \\
+\midrule
+Mean & 0.919502 & 0.911312 & -0.891\% \\
+\bottomrule
+\end{tabular}
+\caption{TinyStories 100k seed replication for baseline BPE and coordinate L2 1k after 20k steps. The coordinate model saves 34.6\% of validation tokens.}
+\label{tab:seed-replication}
+\end{table}
+
+The improvement is small but consistent. The standard deviation of the relative improvement is 0.047 percentage points. This result supports a cautious claim: in this setting, recursive coordinates shorten the validation stream by about one third and slightly improve byte-normalized predictive efficiency.
+
+\subsection{Learning-Rate Schedule Stress Test}
+
+The constant-LR result could be explained by an undertuned baseline. To test this, both baseline and coordinate models were trained with a stronger schedule: 1k warmup steps followed by cosine decay from $3\times10^{-4}$ to $3\times10^{-5}$. This stress test has currently been run only for seed 31.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{llrr}
+\toprule
+System & Schedule & Seed & BPB \\
+\midrule
+Baseline BPE & Warmup + cosine & 31 & 0.861562 \\
+Coordinate L2 1k & Warmup + cosine & 31 & 0.846008 \\
+\bottomrule
+\end{tabular}
+\caption{Learning-rate schedule stress test on TinyStories 100k. Coordinate L2 1k improves BPB by 1.805\% in this single-seed run while saving 34.6\% of validation tokens.}
+\label{tab:schedule}
+\end{table}
+
+The coordinate model still wins under this stronger schedule. Because this is a single-seed result, it is supporting evidence rather than the main replicated claim.
+
+\subsection{Larger Dataset Result}
+
+The 500k comparison tests whether coordinate compression remains useful when the preparation and training corpus grows. L2 1k preserves the same compression rate and reaches near BPB parity after 40k steps.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{llrrr}
+\toprule
+Dataset & System & Steps & Tokens saved & BPB \\
+\midrule
+TinyStories 500k & Baseline BPE & 40k & 0.0\% & 0.848197 \\
+TinyStories 500k & Coordinate L2 1k & 40k & 34.7\% & 0.848285 \\
+\bottomrule
+\end{tabular}
+\caption{TinyStories 500k result. Coordinate L2 1k reaches practical BPB parity while saving 34.7\% of validation tokens. The baseline timing is caveated by a disk-full checkpoint interruption and resume.}
+\label{tab:500k}
+\end{table}
+
+The coordinate model is 0.010\% worse in BPB in this run, effectively tied at the precision relevant to this experiment. The result is not evidence of a larger-data BPB win, but it is evidence that a one-third token reduction can preserve quality at this scale.
+
+\subsection{Coordinate Budget Sweep}
+
+More coordinate nodes produce shorter streams, but they do not necessarily improve the language model. Table~\ref{tab:sweep} shows the current 100k sweep.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrl}
+\toprule
+Setting & Tokens saved & BPB & Interpretation \\
+\midrule
+L2 1k & 34.6\% & 0.913775 & Best current setting \\
+L2 2k & 39.1\% & 0.941440 & Worse than baseline \\
+L2 4k & 43.8\% & 0.997994 & Substantially worse \\
+L2 16k & 52.9\% & 1.251364 & Much worse \\
+\bottomrule
+\end{tabular}
+\caption{Coordinate budget sweep on TinyStories 100k. More aggressive compression increases token savings but degrades BPB.}
+\label{tab:sweep}
+\end{table}
+
+This is an important negative result. The best representation is not the one with the shortest sequence. The useful regime appears to be moderate compression, where the model gets a shorter stream without making the target vocabulary too sparse or too hard to predict.
+
+\subsection{Compression Scaling}
+
+At fixed coordinate budget, compression ratio is stable from 100k to 500k TinyStories documents.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Setting & 100k saved & 500k saved \\
+\midrule
+L2 1k & 34.6\% & 34.7\% \\
+L2 2k & 39.1\% & 39.2\% \\
+\bottomrule
+\end{tabular}
+\caption{Compression ratio scaling from 100k to 500k TinyStories documents.}
+\label{tab:compression-scaling}
+\end{table}
+
+This suggests that the observed token reduction is not a tiny-corpus artifact. However, stable compression ratio alone does not imply better modeling quality; BPB and convergence must still be measured.

@@ -1,0 +1,13 @@
+\section{Background and Related Work}
+
+\paragraph{Subword tokenization.}
+Byte pair encoding (BPE) was originally introduced as a data-compression algorithm \cite{gage1994bpe} and was later adapted to neural machine translation as a subword segmentation method \cite{sennrich2016bpe}. SentencePiece generalized subword tokenization into a language-independent tokenizer and detokenizer pipeline \cite{kudo2018sentencepiece}. Coordinate compression differs from ordinary tokenizer learning in that it is built above an existing BPE stream, stores explicit recursive inverse rules, and is evaluated as a reversible transformation of the original token stream.
+
+\paragraph{Token-free and byte-level modeling.}
+Character and byte-level approaches avoid fixed subword vocabularies but often face longer sequences. CANINE operates directly over character sequences with downsampling and upsampling \cite{clark2022canine}. Charformer learns latent subword blocks with gradient-based subword tokenization \cite{tay2021charformer}. MEGABYTE models byte sequences with multiscale patches \cite{yu2023megabyte}, and Byte Latent Transformer studies entropy-aware byte patches that scale better than fixed tokenization in larger regimes \cite{pagnoni2024blt}. Coordinate compression shares the goal of shortening effective sequences, but it keeps an explicit symbolic stream and exact expansion back to BPE tokens.
+
+\paragraph{Discrete representations and prompt compression.}
+Vector-quantized models learn discrete latent codes for reconstruction and generation \cite{oord2017vqvae}. Gist tokens compress prompts into learned summary tokens that can be cached for downstream use \cite{mu2023gist}. Coordinate tokens are different in a narrower but important way: they are not learned summaries and do not discard content. Each token has a deterministic expansion into the original tokenizer IDs.
+
+\paragraph{Efficient language-model training.}
+Transformer training cost is tied to sequence length and attention computation \cite{vaswani2017attention}. Many efficiency methods alter the architecture, attention pattern, or training objective. Coordinate compression instead changes the symbolic representation presented to an otherwise standard causal Transformer. This makes the method easy to evaluate with ordinary next-token cross entropy, provided that the comparison is normalized by original bytes rather than raw model-visible tokens.

@@ -1,0 +1,11 @@
+\section{Limitations}
+
+The current evidence is promising but incomplete. Results are primarily on TinyStories, a synthetic story dataset. The strongest replicated result is the TinyStories 100k three-seed study; the scheduled result has only been run for seed 31. The 500k result has a timing caveat because the baseline run was resumed after a disk-full checkpoint failure.
+
+The coordinate model is slightly larger than the baseline because coordinate IDs add embedding and output-head rows. Therefore, the comparison is not parameter-identical. The coordinate stream is shorter, but the output vocabulary is larger.
+
+Wall-clock convergence speedup is not yet demonstrated. Constant-LR threshold crossings show that coordinate L2 1k reaches comparable BPB later in wall-clock time, despite covering more original bytes per update. The demonstrated benefit is currently token-count reduction with preserved or improved BPB, not a proven training-time reduction.
+
+Higher compression settings degrade BPB. This prevents a simple claim that more coordinate compression is always better. The method needs careful coordinate-budget selection.
+
+Finally, these experiments do not yet establish general performance on web text, code, multilingual data, instruction tuning, or downstream generation quality. Exact decoding prevents representation corruption, but it does not guarantee fluent sampled text.
