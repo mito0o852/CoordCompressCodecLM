@@ -37,4 +37,5 @@ The core numbers come from:
 - `../results/convergence_analysis_tinystories_100k.md`
 - `../results/lr_schedule_stress_test_tinystories_100k_l2_1k.md`
 
-The draft is based on branch `research-findings`, commit `0879187`.
+The draft is based on `https://github.com/mito0o852/CoordCompressCodecLM`,
+branch `research-findings`, commit `0879187`.
