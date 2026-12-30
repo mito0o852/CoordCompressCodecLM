@@ -49,6 +49,7 @@ class TrainConfig:
 
     Args:
         representation: Either ``baseline`` or ``coordinate``.
+        optimizer: ``adamw`` or hidden-layer ``muon`` with AdamW elsewhere.
         steps: Number of optimizer updates.
         batch_size: Number of sampled sequences per optimizer update.
         learning_rate: AdamW learning rate.
@@ -66,6 +67,7 @@ class TrainConfig:
     """
 
     representation: str = "coordinate"
+    optimizer: str = "adamw"
     steps: int = 2_000
     batch_size: int = 16
     learning_rate: float = 5e-4
@@ -86,6 +88,8 @@ class TrainConfig:
 
         if self.representation not in {"baseline", "coordinate"}:
             raise ValueError("representation must be 'baseline' or 'coordinate'")
+        if self.optimizer not in {"adamw", "muon"}:
+            raise ValueError("optimizer must be 'adamw' or 'muon'")
         if self.steps < 1 or self.batch_size < 1:
             raise ValueError("steps and batch_size must be positive")
         if self.learning_rate <= 0:

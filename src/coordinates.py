@@ -18,7 +18,8 @@ class CoordinateNode:
         left_id: First child in the reversible expansion.
         right_id: Second child in the reversible expansion.
         layer: One-based recursive layer in which the node was created.
-        frequency: Number of non-overlapping uses observed during selection.
+        frequency: Builder count. The minimum builder counts adjacent pairs,
+            including overlapping occurrences, before reparsing the batch.
     """
 
     token_id: int
@@ -31,9 +32,9 @@ class CoordinateNode:
 class CoordinateUniverse:
     """Encode and decode recursively folded model-token sequences.
 
-    Base IDs remain unchanged. Each layer scans left to right and replaces
-    selected adjacent pairs with a new atomic ID. Decoding expands nodes
-    recursively, so the original BPE ID sequence is recovered exactly.
+    Base IDs remain unchanged. The original encoder applies greedy layers.
+    The optional minimum encoder finds a shortest path over all expansions.
+    Both use the same recursive decoder and semantic initialization.
 
     Args:
         base_vocab_size: Number of IDs owned by the underlying tokenizer.
@@ -42,11 +43,14 @@ class CoordinateUniverse:
     """
 
     FORMAT_VERSION = 1
+    MINIMUM_VERSION = 2
 
     def __init__(
         self,
         base_vocab_size: int,
         layers: Sequence[Sequence[CoordinateNode]],
+        *,
+        minimum: bool = False,
     ) -> None:
         if base_vocab_size < 1:
             raise ValueError("base_vocab_size must be positive")
@@ -62,6 +66,13 @@ class CoordinateUniverse:
             for layer in self.layers
         )
         self._validate()
+        self.minimum = minimum
+        if minimum:
+            from .minimum import PhraseIndex
+
+            self._index = PhraseIndex(base_vocab_size)
+            for node in self.nodes:
+                self._index.add(node)
 
     @property
     def nodes(self) -> tuple[CoordinateNode, ...]:
@@ -86,6 +97,8 @@ class CoordinateUniverse:
             occur. IDs without a matching pair pass through unchanged.
         """
 
+        if self.minimum:
+            return self._index.encode(ids)
         current = list(ids)
         for replacements in self._replacements:
             current = self._apply_layer(current, replacements)
@@ -112,7 +125,7 @@ class CoordinateUniverse:
         destination = Path(path)
         destination.parent.mkdir(parents=True, exist_ok=True)
         payload = {
-            "format_version": self.FORMAT_VERSION,
+            "format_version": self.MINIMUM_VERSION if self.minimum else self.FORMAT_VERSION,
             "base_vocab_size": self.base_vocab_size,
             "layers": [
                 [
@@ -135,13 +148,13 @@ class CoordinateUniverse:
         """Load a universe serialized by :meth:`save`."""
 
         payload = json.loads(Path(path).read_text(encoding="utf-8"))
-        if payload.get("format_version") != cls.FORMAT_VERSION:
+        if payload.get("format_version") not in (cls.FORMAT_VERSION, cls.MINIMUM_VERSION):
             raise ValueError("unsupported coordinate universe format")
         layers = [
             [CoordinateNode(**item) for item in layer]
             for layer in payload["layers"]
         ]
-        return cls(payload["base_vocab_size"], layers)
+        return cls(payload["base_vocab_size"], layers, minimum=payload["format_version"] == cls.MINIMUM_VERSION)
 
     @staticmethod
     def _apply_layer(
@@ -173,16 +186,15 @@ class CoordinateUniverse:
 
     def _validate(self) -> None:
         expected_id = self.base_vocab_size
-        known_ids = set(range(self.base_vocab_size))
         for layer_index, layer in enumerate(self.layers, start=1):
+            layer_start = expected_id
             for node in layer:
                 if node.token_id != expected_id:
                     raise ValueError("coordinate IDs must be contiguous")
                 if node.layer != layer_index:
                     raise ValueError("node layer does not match layer position")
-                if node.left_id not in known_ids or node.right_id not in known_ids:
+                if not (0 <= node.left_id < layer_start and 0 <= node.right_id < layer_start):
                     raise ValueError("coordinate children must come from earlier layers")
-                known_ids.add(node.token_id)
                 expected_id += 1
 
 

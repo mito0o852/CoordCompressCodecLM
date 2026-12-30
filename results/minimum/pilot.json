@@ -1,0 +1,149 @@
+{
+  "settings": {
+    "documents": 1000,
+    "vocab": 1024,
+    "per_layer": 1024,
+    "min_count": 2,
+    "train_ratio": 0.9,
+    "seed": 52,
+    "expected_bpe": 9867,
+    "expected_pairs": 4071
+  },
+  "source_sha256": "212b88689d757fca8fdc5f30773902d03877571cc3643a979a466da4ddfb66ff",
+  "split_counts": [
+    855,
+    45,
+    100
+  ],
+  "duplicate_validation_documents_in_train": 0,
+  "representations": {
+    "pairs": {
+      "documents": 1000,
+      "train_documents": 900,
+      "validation_documents": 100,
+      "validation_bytes": 31615,
+      "baseline_train_tokens": 87110,
+      "coordinate_train_tokens": 35998,
+      "baseline_validation_tokens": 9867,
+      "coordinate_validation_tokens": 4071,
+      "coordinate_ratio": 0.4125874125874126,
+      "coordinate_saving_percent": 58.74125874125874,
+      "exact_roundtrip": true,
+      "node_limit": null,
+      "nodes": 1170,
+      "layers": 2,
+      "vocab": 2194,
+      "universe_json_bytes": 159231,
+      "prepare_seconds": 0.19386966699676123,
+      "train_and_validation_reload_exact": true,
+      "sha256": {
+        "baseline_train.ids": "8714008f3aa2b02b8cd4764a63d3028ac075e7a85e3dda1e3719ac37934a6732",
+        "baseline_validation.ids": "5a9155da57f3a2ea5163c1f354ba30086e04692b635f9c1a2609ee36f51b0986",
+        "coordinate_train.ids": "6ae90aa3fe5602621340521cd5d6d5df0690379a4260049cfbba79617960cf78",
+        "coordinate_validation.ids": "0cabe1d0a47805e23e937d3dfac0a0d50b401cbb64b29fbe029aea036c09fbd3",
+        "tokenizer.json": "d12c57c649d6ae98aa8cfba01651d3c50f5ca3808335651fa335607aeebae10a",
+        "universe.json": "3f91ee82f0f9e77f9cdf428f3cef42b0b84957b91236aa8491b1c4277565bd26",
+        "validation_samples.json": "7418b257c5793ac608dc2dae01d9df0fc52f59fa33b0e9d48766c2976e3e6620"
+      }
+    },
+    "minimum": {
+      "documents": 1000,
+      "train_documents": 900,
+      "validation_documents": 100,
+      "validation_bytes": 31615,
+      "baseline_train_tokens": 87110,
+      "coordinate_train_tokens": 23409,
+      "baseline_validation_tokens": 9867,
+      "coordinate_validation_tokens": 2656,
+      "coordinate_ratio": 0.2691800952670518,
+      "coordinate_saving_percent": 73.08199047329482,
+      "exact_roundtrip": true,
+      "node_limit": 1170,
+      "nodes": 711,
+      "layers": 13,
+      "vocab": 1735,
+      "universe_json_bytes": 97698,
+      "prepare_seconds": 0.7136941249991651,
+      "train_and_validation_reload_exact": true,
+      "sha256": {
+        "baseline_train.ids": "8714008f3aa2b02b8cd4764a63d3028ac075e7a85e3dda1e3719ac37934a6732",
+        "baseline_validation.ids": "5a9155da57f3a2ea5163c1f354ba30086e04692b635f9c1a2609ee36f51b0986",
+        "coordinate_train.ids": "9bee7cdae943b4884e40317d0357a0d14fc2f7250feada1fb24a95703d7ec864",
+        "coordinate_validation.ids": "d84f1e4632c1749e1309ccb5ccb336b9641beff5fe0d22b4265f7d727581a960",
+        "tokenizer.json": "d12c57c649d6ae98aa8cfba01651d3c50f5ca3808335651fa335607aeebae10a",
+        "universe.json": "c828bc9e2231a7dd9e436c2f29c399ff2a227954eba74501805d124b6da15ad7",
+        "validation_samples.json": "7418b257c5793ac608dc2dae01d9df0fc52f59fa33b0e9d48766c2976e3e6620"
+      }
+    },
+    "compact": {
+      "documents": 1000,
+      "train_documents": 900,
+      "validation_documents": 100,
+      "validation_bytes": 31615,
+      "baseline_train_tokens": 87110,
+      "coordinate_train_tokens": 27469,
+      "baseline_validation_tokens": 9867,
+      "coordinate_validation_tokens": 3121,
+      "coordinate_ratio": 0.31630688152427283,
+      "coordinate_saving_percent": 68.36931184757272,
+      "exact_roundtrip": true,
+      "node_limit": 256,
+      "nodes": 256,
+      "layers": 8,
+      "vocab": 1280,
+      "universe_json_bytes": 35328,
+      "prepare_seconds": 0.43421058300009463,
+      "train_and_validation_reload_exact": true,
+      "sha256": {
+        "baseline_train.ids": "8714008f3aa2b02b8cd4764a63d3028ac075e7a85e3dda1e3719ac37934a6732",
+        "baseline_validation.ids": "5a9155da57f3a2ea5163c1f354ba30086e04692b635f9c1a2609ee36f51b0986",
+        "coordinate_train.ids": "744df3803a3cd019c64292b3244777fd2197ed7aac9fb336061f49cea747917b",
+        "coordinate_validation.ids": "2632c150c5715e9e04bc887602d396c41077745d3cb2dcefbf72e33c8f58a8cd",
+        "tokenizer.json": "d12c57c649d6ae98aa8cfba01651d3c50f5ca3808335651fa335607aeebae10a",
+        "universe.json": "46372a9f9e566bf9c7a134c86d005000bd49f9e90fee0776644ef161d2c2473e",
+        "validation_samples.json": "7418b257c5793ac608dc2dae01d9df0fc52f59fa33b0e9d48766c2976e3e6620"
+      }
+    },
+    "lines": {
+      "documents": 1000,
+      "train_documents": 900,
+      "validation_documents": 100,
+      "validation_bytes": 31615,
+      "baseline_train_tokens": 87110,
+      "coordinate_train_tokens": 34759,
+      "baseline_validation_tokens": 9867,
+      "coordinate_validation_tokens": 3919,
+      "coordinate_ratio": 0.3971825276173102,
+      "coordinate_saving_percent": 60.28174723826898,
+      "exact_roundtrip": true,
+      "node_limit": 256,
+      "nodes": 256,
+      "layers": 8,
+      "vocab": 1280,
+      "universe_json_bytes": 35263,
+      "prepare_seconds": 0.4055584160014405,
+      "train_and_validation_reload_exact": true,
+      "sha256": {
+        "baseline_train.ids": "8714008f3aa2b02b8cd4764a63d3028ac075e7a85e3dda1e3719ac37934a6732",
+        "baseline_validation.ids": "5a9155da57f3a2ea5163c1f354ba30086e04692b635f9c1a2609ee36f51b0986",
+        "coordinate_train.ids": "a9db284db0a8c62a256c964b9eca1e7b59ce37fa1758404903930c0730900f49",
+        "coordinate_validation.ids": "92cdc7a7e1413158f948bcde1f1b1ee896021d725bc16fca3de40406453081f8",
+        "tokenizer.json": "d12c57c649d6ae98aa8cfba01651d3c50f5ca3808335651fa335607aeebae10a",
+        "universe.json": "668eb49ab1f50bc751a92a15e418f38d08a7acc59622cf886d06422b164b3f2a",
+        "validation_samples.json": "7418b257c5793ac608dc2dae01d9df0fc52f59fa33b0e9d48766c2976e3e6620"
+      }
+    }
+  },
+  "train_documents_starting_with_encoded_prompt": {
+    "pairs": 0,
+    "minimum": 0,
+    "compact": 0,
+    "lines": 675
+  },
+  "old_dictionary_minimum_tokens": 4040,
+  "versions": {
+    "python": "3.13.3",
+    "torch": "2.12.0",
+    "tokenizers": "0.22.2"
+  }
+}

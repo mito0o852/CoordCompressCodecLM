@@ -14,8 +14,9 @@ def bits_per_original_byte(
 ) -> float:
     """Convert token cross-entropy into bits per original UTF-8 byte.
 
-    This is the primary fair metric because it includes both sequence length
-    and prediction difficulty:
+    This score combines sequence length and prediction difficulty for the
+    chosen tokenization. It does not sum over alternative tokenizations or
+    charge for model weights, a tokenizer or a serialized stream.
 
     ``BPB = nats/token * target tokens / original bytes / ln(2)``.
     """

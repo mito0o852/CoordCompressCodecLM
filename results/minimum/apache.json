@@ -1,0 +1,91 @@
+{
+  "settings": {
+    "documents": 10000,
+    "vocab": 4096,
+    "per_layer": 8192,
+    "min_count": 3,
+    "train_ratio": 0.95,
+    "seed": 31,
+    "expected_bpe": 47860,
+    "expected_pairs": 15431
+  },
+  "source_sha256": "87c5a72c4d0da1f4e60f36adc1cdeb6632498555a2d087c6dfb6de676e284d3f",
+  "split_counts": [
+    9025,
+    475,
+    500
+  ],
+  "duplicate_validation_documents_in_train": 2,
+  "representations": {
+    "pairs": {
+      "documents": 10000,
+      "train_documents": 9500,
+      "validation_documents": 500,
+      "validation_bytes": 118140,
+      "baseline_train_tokens": 911781,
+      "coordinate_train_tokens": 293046,
+      "baseline_validation_tokens": 47860,
+      "coordinate_validation_tokens": 15431,
+      "coordinate_ratio": 0.32241955704137065,
+      "coordinate_saving_percent": 67.75804429586294,
+      "exact_roundtrip": true,
+      "node_limit": null,
+      "nodes": 6641,
+      "layers": 2,
+      "vocab": 10737,
+      "universe_json_bytes": 909916,
+      "prepare_seconds": 1.7226687080037664,
+      "train_and_validation_reload_exact": true,
+      "sha256": {
+        "baseline_train.ids": "04cf7f94391cc8ffd0d08370ccef6c6382f1eba2e7dd0d191b262c30725c7d0c",
+        "baseline_validation.ids": "7d7e607c95ad296bab8f9d228473a2523b58bfc5a19e4738fc938945cec3af9c",
+        "coordinate_train.ids": "e6e39ebce315936be81eeeaf9d8ed2328c43bc6b8a7b4e45082f5860f1fe46bf",
+        "coordinate_validation.ids": "e7726215e3977ab09a819714a192ea9b5d0f974854407550d95373fed681c482",
+        "tokenizer.json": "73cf0ed2f37365a5d23376f9b3d83a96e07be4360bfe985693e857fc7255d727",
+        "universe.json": "42e194c5cb3092129d040865d9de2436b1d016a74240e901309fc11658021362",
+        "validation_samples.json": "809d651d36313d3da4e74ad3ff1029f88af9fb8195511e8ae9f6906b35d1ce0d"
+      }
+    },
+    "minimum": {
+      "documents": 10000,
+      "train_documents": 9500,
+      "validation_documents": 500,
+      "validation_bytes": 118140,
+      "baseline_train_tokens": 911781,
+      "coordinate_train_tokens": 130539,
+      "baseline_validation_tokens": 47860,
+      "coordinate_validation_tokens": 7017,
+      "coordinate_ratio": 0.14661512745507732,
+      "coordinate_saving_percent": 85.33848725449226,
+      "exact_roundtrip": true,
+      "node_limit": 6641,
+      "nodes": 6641,
+      "layers": 16,
+      "vocab": 10737,
+      "universe_json_bytes": 918065,
+      "prepare_seconds": 8.257024874998024,
+      "train_and_validation_reload_exact": true,
+      "sha256": {
+        "baseline_train.ids": "04cf7f94391cc8ffd0d08370ccef6c6382f1eba2e7dd0d191b262c30725c7d0c",
+        "baseline_validation.ids": "7d7e607c95ad296bab8f9d228473a2523b58bfc5a19e4738fc938945cec3af9c",
+        "coordinate_train.ids": "7cc5427e14624489d7da8b4c84c7d9d904e50e825a582d2ed1819dc513b1117a",
+        "coordinate_validation.ids": "b3906fe7ee1cb5972dfc7b99a297d0b5fa03738da6d3b50e6834c1be2279f30a",
+        "tokenizer.json": "73cf0ed2f37365a5d23376f9b3d83a96e07be4360bfe985693e857fc7255d727",
+        "universe.json": "6394b96c30c37947c9489e33109bb90b34ee3b6382ce3002e695f9699c9276d4",
+        "validation_samples.json": "809d651d36313d3da4e74ad3ff1029f88af9fb8195511e8ae9f6906b35d1ce0d"
+      }
+    }
+  },
+  "validation_excluding_train_duplicates": {
+    "documents": 498,
+    "bpe": 47724,
+    "pairs": 15388,
+    "minimum": 7001
+  },
+  "old_dictionary_minimum_tokens": 15051,
+  "versions": {
+    "python": "3.13.3",
+    "torch": "2.12.0",
+    "tokenizers": "0.22.2"
+  }
+}

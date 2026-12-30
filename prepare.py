@@ -32,6 +32,10 @@ def main() -> None:
     parser.add_argument("--bpe-min-frequency", type=int, default=2)
     parser.add_argument("--coordinate-layers", type=int, default=2)
     parser.add_argument("--nodes-per-layer", type=int, default=8_192)
+    parser.add_argument("--minimum-nodes", type=int,
+                        help="Learn recursive pairs with a total node cap and minimum-token parsing. Overrides layer settings.")
+    parser.add_argument("--preserve-lines", action="store_true",
+                        help="With --minimum-nodes, allow phrases to end at newlines but never continue past them.")
     parser.add_argument("--coordinate-min-count", type=int, default=3)
     parser.add_argument("--selection-min-count", type=int, default=1)
     args = parser.parse_args()
@@ -73,6 +77,8 @@ def main() -> None:
         bpe_min_frequency=args.bpe_min_frequency,
         coordinate_layers=args.coordinate_layers,
         nodes_per_layer=args.nodes_per_layer,
+        minimum_nodes=args.minimum_nodes,
+        preserve_lines=args.preserve_lines,
         coordinate_min_count=args.coordinate_min_count,
         selection_min_count=args.selection_min_count,
     )

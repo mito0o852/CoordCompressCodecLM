@@ -1,6 +1,14 @@
 # Method
 
-## Representation
+## Two encoders, one inverse
+
+The default greedy path below uses format 1. [Minimum-token parsing](minimum.md)
+uses format 2 and can reconsider earlier choices. Both formats validate that
+children exist strictly before their parent's layer. The document-wide BPE
+control applies a shortest parse directly to byte expansions in the frozen
+BPE vocabulary. It needs no coordinate table.
+
+## Greedy representation
 
 Let a tokenizer encode a document as:
 
@@ -55,9 +63,9 @@ Therefore:
 decode(encode(S0)) = S0
 ```
 
-The tokenizer then decodes `S0` to the original text.
+The tokenizer recovers the prepared document. File preprocessing can change whitespace or truncate input.
 
-## Candidate Selection
+## Greedy candidate selection
 
 Candidate discovery is layer-local:
 
@@ -86,7 +94,7 @@ Because children come from earlier layers, this initialization can proceed in
 coordinate ID order. It gives each new model token a representation derived from
 its exact expansion before optimization begins.
 
-## Complexity
+## Greedy scan complexity
 
 For `N` encoded IDs, `L` layers, and pair tables bounded by observed adjacent
 pairs:
@@ -98,5 +106,4 @@ memory: O(N + P)
 
 where `P` is the number of distinct adjacent pairs in the current layer.
 
-This is materially smaller than enumerating every n-gram length at every
-position.
+Sorting candidate pairs adds up to O(P log P) per layer. A shortest parse instead costs O(Nm) with maximum span m and O(N) working memory in addition to its phrase index.

@@ -5,6 +5,9 @@ models, discrete representations, and language-model compression.
 
 | work | relationship |
 |---|---|
+| [PathPiece](https://arxiv.org/abs/2402.18376) | Prior minimum-length segmentation over a fixed vocabulary. Here the parser is reused while building the recursive dictionary. |
+| [Chirkova et al.](https://arxiv.org/abs/2306.17757) | Scoring a selected tokenization differs from marginalizing over all valid sequences. |
+| [Re-Pair](https://arxiv.org/abs/1704.08558) | Recursive pair substitution has a history in grammar compression. |
 | [Subword NMT / BPE](https://arxiv.org/abs/1508.07909) | frequent subword merging; coordinates extend this into explicit recursive layers |
 | [SentencePiece](https://arxiv.org/abs/1808.06226) | tokenizer as a learned artifact; this project adds an exact coordinate universe above BPE |
 | [Charformer](https://arxiv.org/abs/2106.12672) | learns latent subword blocks; coordinates remain explicit and reversible |
