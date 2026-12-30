@@ -5,7 +5,16 @@
 Does a reversible coordinate representation reduce the model-visible sequence
 enough to improve language-model efficiency without reducing predictive quality?
 
-## Controlled Comparison
+## Manuscript protocol
+
+The [follow-up](minimum.md) separates a parser-only comparison, a dictionary
+rebuild, and a vocabulary-matched BPE control with and without the default
+pre-tokenizer split. Only the earlier BPE and recursive variants entered the
+training pilot. Its two budgets match steps or approximate corpus passes.
+Canonical BPB scores one path using every validation target except the first
+stream ID. The last partial context contributes to the score.
+
+## Paired model comparison
 
 Baseline and coordinate runs must use:
 
@@ -49,9 +58,9 @@ Lower is better.
 
 The preparation command creates three partitions:
 
-1. `train-build`: tokenizer and candidate discovery.
-2. `train-selection`: reject candidates that do not recur outside discovery.
-3. `validation`: final BPB and quality measurement only.
+1. The build split supplies discovery pairs and helps train the base tokenizer.
+2. The selection split also trains BPE and filters pairs for recurrence.
+3. The validation split supplies counts, loss and quality checks.
 
 Both training partitions are used for model optimization after the universe has
 been frozen.

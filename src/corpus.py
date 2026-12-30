@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from .coordinates import CoordinateUniverse, UniverseBuilder
+from .minimum import MinimumBuilder
 from .streams import read_ids, write_ids
 from .tokenizer import TextTokenizer
 
@@ -28,7 +29,7 @@ class PreparationReport:
         coordinate_ratio: Coordinate validation tokens divided by baseline
             validation tokens.
         coordinate_saving_percent: Percentage reduction in validation tokens.
-        exact_roundtrip: Whether every coordinate validation document decoded
+        exact_roundtrip: Whether every training and validation document decoded
             back to its exact BPE ID sequence and text.
     """
 
@@ -115,6 +116,9 @@ class CorpusPreparer:
         nodes_per_layer: Maximum coordinates selected in each pass.
         coordinate_min_count: Minimum discovery-partition pair frequency.
         selection_min_count: Minimum independent selection-partition frequency.
+        minimum_nodes: Enable minimum-token parsing with this total node cap.
+            The greedy layer count and per-layer cap then have no effect.
+        preserve_lines: Prevent minimum-mode phrases from crossing newlines.
     """
 
     def __init__(
@@ -126,15 +130,27 @@ class CorpusPreparer:
         nodes_per_layer: int = 8_192,
         coordinate_min_count: int = 3,
         selection_min_count: int = 1,
+        minimum_nodes: int | None = None,
+        preserve_lines: bool = False,
     ) -> None:
         self.base_vocab_size = base_vocab_size
         self.bpe_min_frequency = bpe_min_frequency
-        self.builder = UniverseBuilder(
-            layers=coordinate_layers,
-            nodes_per_layer=nodes_per_layer,
-            min_count=coordinate_min_count,
-            selection_min_count=selection_min_count,
-        )
+        if preserve_lines and minimum_nodes is None:
+            raise ValueError("preserve_lines requires minimum_nodes")
+        self.preserve_lines = preserve_lines
+        if minimum_nodes is not None:
+            self.builder = MinimumBuilder(
+                max_nodes=minimum_nodes,
+                min_count=coordinate_min_count,
+                selection_min_count=selection_min_count,
+            )
+        else:
+            self.builder = UniverseBuilder(
+                layers=coordinate_layers,
+                nodes_per_layer=nodes_per_layer,
+                min_count=coordinate_min_count,
+                selection_min_count=selection_min_count,
+            )
 
     def prepare(
         self,
@@ -180,11 +196,18 @@ class CorpusPreparer:
             tokenizer.encode(document)
             for document in validation_documents
         ]
+        extra = {}
+        if self.preserve_lines:
+            extra["stop_after_ids"] = {
+                token for token in range(tokenizer.vocab_size)
+                if "\n" in tokenizer.decode([token])
+            }
         universe = self.builder.fit(
             build_ids,
             base_vocab_size=tokenizer.vocab_size,
             forbidden_ids={tokenizer.bos_id, tokenizer.eos_id},
             selection_documents=selection_ids,
+            **extra,
         )
 
         baseline_train_documents = [*build_ids, *selection_ids]
@@ -196,14 +219,14 @@ class CorpusPreparer:
             universe.encode(document)
             for document in validation_ids
         ]
-        exact = all(
-            universe.decode(encoded) == original
-            and tokenizer.decode(universe.decode(encoded))
-            == validation_documents[index]
-            for index, (original, encoded) in enumerate(
-                zip(validation_ids, coordinate_validation_documents)
-            )
-        )
+        for texts, originals, folded in (
+            (training_documents, baseline_train_documents, coordinate_train_documents),
+            (validation_documents, validation_ids, coordinate_validation_documents),
+        ):
+            for text, original, encoded in zip(texts, originals, folded, strict=True):
+                restored = universe.decode(encoded)
+                if restored != original or tokenizer.decode(restored) != text:
+                    raise RuntimeError("coordinate corpus failed exact roundtrip validation")
 
         baseline_train = _flatten(baseline_train_documents)
         baseline_validation = _flatten(validation_ids)
@@ -225,10 +248,8 @@ class CorpusPreparer:
             coordinate_validation_tokens=len(coordinate_validation),
             coordinate_ratio=ratio,
             coordinate_saving_percent=(1.0 - ratio) * 100.0,
-            exact_roundtrip=exact,
+            exact_roundtrip=True,
         )
-        if not exact:
-            raise RuntimeError("coordinate corpus failed exact roundtrip validation")
 
         tokenizer.save(output / "tokenizer.json")
         universe.save(output / "universe.json")
@@ -253,6 +274,7 @@ class CorpusPreparer:
                 "layers": len(universe.layers),
                 "nodes": len(universe.nodes),
                 "vocab_size": universe.vocab_size,
+                **({"parser": "minimum", "preserve_lines": self.preserve_lines} if universe.minimum else {}),
             },
             "report": report.__dict__,
         }

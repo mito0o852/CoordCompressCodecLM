@@ -1,0 +1,4 @@
+# Versions used for this research release (Python 3.13.3).
+tokenizers==0.22.2
+torch==2.12.0
+pyarrow==24.0.0

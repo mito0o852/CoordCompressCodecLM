@@ -1,16 +1,24 @@
 # Findings
 
+The [minimum-token follow-up](minimum.md) includes shorter coordinate streams,
+the effect of prompt boundaries, and a three-seed comparison at equal steps
+and approximately equal passes over the data.
+
 ## Summary
 
 The research has established that recursive coordinates can halve the number of
 language-model target steps while preserving exact decode. It has not yet
 established a universal quality or BPB advantage over ordinary BPE.
 
-## Validated Results
+The document-wide BPE control with a shortest parse gave the fewest IDs
+on all four structured validation splits. These controls have no trained
+model comparison. See [the report](../results/minimum/bpe_controls.json).
+
+## Earlier results
 
 | experiment | token ratio | token saving | BPB comparison | decoded throughput | status |
 |---|---:|---:|---|---|---|
-| Apache logs 10k, current builder | 0.322 | 67.8% | not trained | not measured | reproduced |
+| Apache logs 10k, original greedy builder | 0.322 | 67.8% | not trained | not measured | reproduced |
 | TinyStories 100k L2 16k | 0.510 | 49.0% | not paired in that gate | proxy +64.5% | archived |
 | TinyStories 10k native paired LM | 0.631 | 36.9% | 1.7% worse | 7.5% faster | archived |
 | TinyStories 10k combined V2 gate | 0.510 | 49.0% | 1.655 BPB | model-specific | archived |

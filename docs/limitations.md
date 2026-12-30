@@ -1,6 +1,6 @@
 # Limitations
 
-## Token Reduction Is Not File Compression
+## Position count and archive size
 
 The prepared coordinate streams are optimized for model sequence length. Their
 serialized byte size also includes integer width, tokenizer artifacts, and the
@@ -35,7 +35,15 @@ frontier-model quality.
 
 Coordinate decode is exact with respect to the baseline tokenizer ID sequence.
 The byte-level tokenizer is expected to decode ordinary UTF-8 text exactly, and
-corpus preparation verifies this on validation documents.
+corpus preparation verifies this on both training and validation documents.
+The loader can normalize, truncate or split raw files before this check.
+
+## Alternative paths and prompt boundaries
+
+A decoder may map several valid sequences to the same string. Canonical BPB
+scores one of them. A complete-document parse can change the tokenization
+of an earlier prefix. Test the standalone prompt separately, especially
+when phrases can continue across newlines.
 
 ## Generation Failures
 

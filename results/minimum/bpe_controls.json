@@ -1,0 +1,173 @@
+{
+  "tokenizers": "0.22.2",
+  "min_frequency": 2,
+  "cases": {
+    "pilot": {
+      "source_sha256": "212b88689d757fca8fdc5f30773902d03877571cc3643a979a466da4ddfb66ff",
+      "cap": 1735,
+      "base": {
+        "vocab": 1024,
+        "validation_tokens": 9867,
+        "minimum_tokens": null,
+        "roundtrip": true,
+        "tokenizer_sha256": "d12c57c649d6ae98aa8cfba01651d3c50f5ca3808335651fa335607aeebae10a"
+      },
+      "split": {
+        "vocab": 1550,
+        "validation_tokens": 9703,
+        "minimum_tokens": null,
+        "roundtrip": true,
+        "tokenizer_sha256": "2d24ce3bec39de976b0931c14960964b2de10584dfe25615b5cd130f5790ce84"
+      },
+      "whole": {
+        "vocab": 1735,
+        "validation_tokens": 2463,
+        "minimum_tokens": 2379,
+        "roundtrip": true,
+        "tokenizer_sha256": "ed160112646f3493511b0403c9006ce5e4744dddf28f85a01fd3d8efdb2298a7"
+      },
+      "minimum": 2656
+    },
+    "traces": {
+      "source_sha256": "ecc69a44af78674fd7f7f6666a342a02ac5f3960c0530ca7b84ee8f6d728f7b2",
+      "cap": 8287,
+      "base": {
+        "vocab": 2048,
+        "validation_tokens": 95578,
+        "minimum_tokens": null,
+        "roundtrip": true,
+        "tokenizer_sha256": "aa412f22c2177ac12b32c158efcbe1fc4a73400418a94e201320d6aa899c80e3"
+      },
+      "split": {
+        "vocab": 2184,
+        "validation_tokens": 95544,
+        "minimum_tokens": null,
+        "roundtrip": true,
+        "tokenizer_sha256": "90b69fb579fb062b2153898c74b7c95b46ec8fa2a4ea747ddf6381ee03ee1be9"
+      },
+      "whole": {
+        "vocab": 8287,
+        "validation_tokens": 17072,
+        "minimum_tokens": 16710,
+        "roundtrip": true,
+        "tokenizer_sha256": "a9dd88c01bb1b0bb41130d06e381156835657e19b65842f13f1f6b62b6342b7b"
+      },
+      "minimum": 19858
+    },
+    "math": {
+      "source_sha256": "835243c52e794d4276db43301face8858b3f9ce33df3c864fec3fd199fd6bf1d",
+      "cap": 8307,
+      "base": {
+        "vocab": 2048,
+        "validation_tokens": 64751,
+        "minimum_tokens": null,
+        "roundtrip": true,
+        "tokenizer_sha256": "a46cb42b920bf0c73a1b69b3e92e3dbe5b2228889c19b6ef71bfe40b5c8e4278"
+      },
+      "split": {
+        "vocab": 4814,
+        "validation_tokens": 63747,
+        "minimum_tokens": null,
+        "roundtrip": true,
+        "tokenizer_sha256": "43c7b1e6c2a5814f3bc0cd5c602bf9601e94298130eed37f42ce483a8dc7e19f"
+      },
+      "whole": {
+        "vocab": 8307,
+        "validation_tokens": 13457,
+        "minimum_tokens": 12948,
+        "roundtrip": true,
+        "tokenizer_sha256": "12c20df83ec48794747d1697099db75afdb1f24b4348168ac88fac26e4489af7"
+      },
+      "minimum": 14478
+    },
+    "apache": {
+      "source_sha256": "87c5a72c4d0da1f4e60f36adc1cdeb6632498555a2d087c6dfb6de676e284d3f",
+      "cap": 10737,
+      "base": {
+        "vocab": 4096,
+        "validation_tokens": 47860,
+        "minimum_tokens": null,
+        "roundtrip": true,
+        "tokenizer_sha256": "73cf0ed2f37365a5d23376f9b3d83a96e07be4360bfe985693e857fc7255d727"
+      },
+      "split": {
+        "vocab": 6050,
+        "validation_tokens": 47722,
+        "minimum_tokens": null,
+        "roundtrip": true,
+        "tokenizer_sha256": "d7d03244fa96f294c44df1882882e8ccc32dba105ca07db64b7809097e27d9b2"
+      },
+      "whole": {
+        "vocab": 10737,
+        "validation_tokens": 5534,
+        "minimum_tokens": 5451,
+        "roundtrip": true,
+        "tokenizer_sha256": "095a5fe329065525b443075ec14b3b891fd4fe74675bcc4d5a191578c080ccaa"
+      },
+      "minimum": 7017
+    }
+  },
+  "example": {
+    "text": "Break 626 into 620 and 6.",
+    "base": {
+      "ids": [
+        364,
+        605,
+        24,
+        365,
+        811,
+        289,
+        298,
+        16
+      ],
+      "parts": [
+        "Break",
+        " 62",
+        "6",
+        " into",
+        " 620",
+        " and",
+        " 6",
+        "."
+      ]
+    },
+    "whole": {
+      "ids": [
+        395,
+        24,
+        564,
+        850,
+        20,
+        682,
+        16
+      ],
+      "parts": [
+        "Break ",
+        "6",
+        "26",
+        " into 6",
+        "2",
+        "0 and 6",
+        "."
+      ]
+    },
+    "minimum": {
+      "ids": [
+        395,
+        1045,
+        815,
+        1045,
+        682,
+        16
+      ],
+      "parts": [
+        "Break ",
+        "62",
+        "6 into ",
+        "62",
+        "0 and 6",
+        "."
+      ]
+    }
+  }
+}

@@ -1,7 +1,13 @@
 # Results
 
-`validated_results.json` contains the small set of results suitable for public
-comparison.
+The [current report directory](minimum/) contains four representation studies,
+the [BPE controls](minimum/bpe_controls.json) and [27 training runs](minimum/training.json).
+See [the method and interpretation](../docs/minimum.md).
+
+`validated_results.json` records the earlier comparisons.
+
+`math_synthetic_20k_600.json` records a local arithmetic-domain probe generated
+by `make_math_dataset.py`.
 
 Every entry has a status:
 

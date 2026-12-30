@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 import tempfile
 import unittest
 from pathlib import Path
@@ -61,6 +62,16 @@ class TrainingSmokeTests(unittest.TestCase):
                 config,
                 checkpoint_dir,
             ).train()
+            continued = LanguageModelTrainer(
+                PreparedCorpus(data),
+                replace(config, steps=4, lr_schedule="cosine", warmup_steps=1,
+                        min_learning_rate=1e-4),
+                root / "continued",
+            ).train(resume_from=checkpoint_dir)
+            self.assertEqual(continued["history"][:2], report["history"])
+            self.assertEqual([row["step"] for row in continued["history"]], [1, 2, 3, 4])
+            self.assertGreaterEqual(continued["train_seconds"], report["train_seconds"])
+            self.assertAlmostEqual(continued["history"][-1]["learning_rate"], 1e-4)
             checkpoint = ModelCheckpoint.load(
                 checkpoint_dir,
                 device=torch.device("cpu"),

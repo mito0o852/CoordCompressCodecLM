@@ -32,6 +32,34 @@ def choose_device(requested: str) -> torch.device:
     return torch.device("cpu")
 
 
+def make_optimizers(model: CausalTransformer, config: TrainConfig) -> list:
+    """Use paper-style Muon on hidden matrices and AdamW on all other weights.
+
+    PyTorch's match_rms_adamw scaling implements arXiv:2502.16982 Eq. 4.
+    Embeddings, the output head, biases and normalization stay on AdamW.
+    """
+
+    hidden, other = [], []
+    for name, parameter in model.named_parameters():
+        if config.optimizer == "muon" and name.startswith("blocks.") and parameter.ndim == 2:
+            hidden.append(parameter)
+        else:
+            other.append(parameter)
+    optimizers = [torch.optim.AdamW(
+        other, lr=config.learning_rate,
+        betas=(config.beta1, config.beta2), weight_decay=config.weight_decay,
+    )]
+    if hidden:
+        if not hasattr(torch.optim, "Muon"):
+            raise RuntimeError("Muon requires a PyTorch version with torch.optim.Muon")
+        optimizers.append(torch.optim.Muon(
+            hidden, lr=config.learning_rate, weight_decay=config.weight_decay,
+            momentum=0.95, nesterov=True, ns_steps=5,
+            adjust_lr_fn="match_rms_adamw",
+        ))
+    return optimizers
+
+
 @dataclass(frozen=True)
 class EvaluationResult:
     """Validation and generation measurements for one checkpoint."""
@@ -137,21 +165,19 @@ class LanguageModelTrainer:
         ):
             model.initialize_coordinates(self.corpus.universe)
 
-        optimizer = torch.optim.AdamW(
-            model.parameters(),
-            lr=self.config.learning_rate,
-            betas=(self.config.beta1, self.config.beta2),
-            weight_decay=self.config.weight_decay,
-        )
+        optimizers = make_optimizers(model, self.config)
         self.output_dir.mkdir(parents=True, exist_ok=True)
         history: list[dict[str, float | int]] = previous_history.copy()
+        if self.device.type == "mps":
+            torch.mps.synchronize()
         started = time.perf_counter()
         model.train()
 
         for step in range(start_step + 1, self.config.steps + 1):
             learning_rate = _learning_rate_for_step(self.config, step)
-            for group in optimizer.param_groups:
-                group["lr"] = learning_rate
+            for optimizer in optimizers:
+                for group in optimizer.param_groups:
+                    group["lr"] = learning_rate
             x, y = _random_batch(
                 train_stream,
                 batch_size=self.config.batch_size,
@@ -163,14 +189,16 @@ class LanguageModelTrainer:
                 logits.reshape(-1, logits.size(-1)),
                 y.reshape(-1),
             )
-            optimizer.zero_grad(set_to_none=True)
+            for optimizer in optimizers:
+                optimizer.zero_grad(set_to_none=True)
             loss.backward()
             if self.config.grad_clip > 0:
                 torch.nn.utils.clip_grad_norm_(
                     model.parameters(),
                     self.config.grad_clip,
                 )
-            optimizer.step()
+            for optimizer in optimizers:
+                optimizer.step()
 
             if step == 1 or step % self.config.eval_interval == 0:
                 validation_loss = evaluate_loss(
@@ -216,6 +244,8 @@ class LanguageModelTrainer:
                     metrics=latest,
                 )
 
+        if self.device.type == "mps":
+            torch.mps.synchronize()
         train_seconds = previous_train_seconds + time.perf_counter() - started
         final_evaluation = evaluate_model(
             model,
@@ -230,6 +260,7 @@ class LanguageModelTrainer:
         report = {
             "format_version": 1,
             "representation": self.config.representation,
+            "optimizer": self.config.optimizer,
             "device": str(self.device),
             "parameters": model.parameter_count,
             "vocab_size": vocab_size,
@@ -329,6 +360,17 @@ def evaluate_loss(
                 reduction="sum",
             ).cpu()
         )
+        total_targets += y.numel()
+    # Full evaluation must include the final short window: BPB uses every
+    # original byte and therefore needs every target token's loss as well.
+    tail_start = window_count * context_length
+    if max_batches is None and tail_start < usable:
+        x = torch.tensor([stream[tail_start:-1]], dtype=torch.long, device=device)
+        y = torch.tensor([stream[tail_start + 1:]], dtype=torch.long, device=device)
+        logits = model(x)
+        total_loss += float(F.cross_entropy(
+            logits.reshape(-1, logits.size(-1)), y.reshape(-1), reduction="sum",
+        ).cpu())
         total_targets += y.numel()
     model.train()
     return total_loss / total_targets

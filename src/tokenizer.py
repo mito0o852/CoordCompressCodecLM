@@ -31,6 +31,9 @@ class TextTokenizer:
 
     def __init__(self, tokenizer: Tokenizer) -> None:
         self._tokenizer = tokenizer
+        # User text may literally spell a boundary. Only encode() inserts
+        # control IDs, so decoding can remove them without dropping that text.
+        self._tokenizer.encode_special_tokens = True
         self._validate_special_tokens()
 
     @classmethod
@@ -40,6 +43,7 @@ class TextTokenizer:
         *,
         vocab_size: int,
         min_frequency: int = 2,
+        use_regex: bool = True,
     ) -> "TextTokenizer":
         """Train a byte-level BPE tokenizer.
 
@@ -47,13 +51,15 @@ class TextTokenizer:
             documents: Training documents. The iterable is consumed once.
             vocab_size: Requested maximum vocabulary size.
             min_frequency: Minimum pair frequency accepted by BPE training.
+            use_regex: Split into ByteLevel pieces before learning merges.
+                Disable to allow merges anywhere within each document.
 
         Returns:
             A tokenizer ready for document encoding and exact text decoding.
         """
 
         tokenizer = Tokenizer(BPE(unk_token=UNK))
-        tokenizer.pre_tokenizer = ByteLevel(add_prefix_space=False)
+        tokenizer.pre_tokenizer = ByteLevel(add_prefix_space=False, use_regex=use_regex)
         tokenizer.decoder = ByteLevelDecoder()
         trainer = BpeTrainer(
             vocab_size=vocab_size,
@@ -119,7 +125,7 @@ class TextTokenizer:
         if remove_boundaries:
             boundaries = {self.bos_id, self.eos_id}
             values = [token_id for token_id in values if token_id not in boundaries]
-        return self._tokenizer.decode(values, skip_special_tokens=True)
+        return self._tokenizer.decode(values, skip_special_tokens=False)
 
     def save(self, path: str | Path) -> None:
         """Write the tokenizer JSON artifact to ``path``."""

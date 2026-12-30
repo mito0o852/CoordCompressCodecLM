@@ -2,25 +2,9 @@
 
 # CoordCompressCodecLM
 
-### Lossless coordinate tokens for faster language-model training research.
-
-Train on fewer model-visible tokens. Decode exactly back to text. Measure the
-real efficiency gain with bits per original byte, not token-count optimism.
-
-<p>
-  <a href="LICENSE"><img alt="License: Non-Commercial" src="https://img.shields.io/badge/license-non--commercial-0f766e"></a>
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2563eb">
-  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-reference%20LM-ee4c2c">
-  <img alt="Exact decode" src="https://img.shields.io/badge/decode-exact-7c3aed">
-  <img alt="Coordinate tokens" src="https://img.shields.io/badge/tokens-recursive%20coordinates-0f766e">
-</p>
-
-<strong>Compress the training sequence. Keep the original text recoverable.
-Test whether the model truly wins.</strong>
+Reversible token sequences for language-model experiments.
 
 </div>
-
----
 
 ## Research paper
 
@@ -38,27 +22,34 @@ The [earlier draft](paper/README.md) covers the language-model experiments.
 The companion [CoordCompressCodec repository](https://github.com/mito0o852/CoordCompressCodec)
 also hosts the same 12-page manuscript.
 
-## Overview
+[Check the twelve reports](reproduction/README.md) · [TinyStories experiments](minimum_coordinate_experiment.py) · [Training pilot](results/minimum/training.json)
 
-CoordCompressCodecLM is a research framework for training and evaluating
-language models on lossless recursive coordinate tokens.
+## Manuscript results
 
-It asks one precise question:
+Each coordinate has a fixed expansion. The original greedy encoder and
+the minimum-length parser share a decoder. The latter uses a trie and a
+shortest path over base IDs. Add `--minimum-nodes K` to `prepare.py` to
+opt in. The original greedy behavior remains the default.
 
-> Can a model process fewer target tokens for the same original text without
-> paying a larger predictive cost?
+| Validation set | Original BPE | Greedy pairs | New recursive table | Document BPE | Same document vocabulary, shortest parse |
+|---|---:|---:|---:|---:|---:|
+| 100 short traces | 9,867 | 4,071 | 2,656 | 2,463 | 2,379 |
+| 1,000 traces | 95,578 | 34,784 | 19,858 | 17,072 | 16,710 |
+| 1,000 arithmetic records | 64,751 | 23,720 | 14,478 | 13,457 | 12,948 |
+| 500 Apache log rows | 47,860 | 15,431 | 7,017 | 5,534 | 5,451 |
 
-The system learns a normal byte-level BPE tokenizer, folds recurring token pairs
-into atomic coordinates, trains matched baseline and coordinate models, and
-decodes generated coordinates back to ordinary text.
+The last three columns share a vocabulary size in each row. Document BPE
+can merge across words within a record. It gave shorter sequences than the
+recursive table on all four splits. [Read the controls and training results](docs/minimum.md)
+or inspect [the full BPE comparison](results/minimum/bpe_controls.json).
+The document-wide control measures representation only.
 
-<table>
-  <tr>
-    <td><strong>67.8%</strong><br>token reduction on a 10k Apache-log preparation run</td>
-    <td><strong>49.0%</strong><br>token reduction in the TinyStories 100k L2 research gate</td>
-    <td><strong>Exact</strong><br>coordinate decode back to the original tokenizer IDs</td>
-  </tr>
-</table>
+In 27 saved synthetic pilot runs, the line-preserving model had lower mean
+bits per byte than the original BPE at equal steps and higher mean bits per
+byte at approximately equal corpus passes. Recovered text was exact for
+the prepared inputs. Generated answers could still be wrong.
+
+## How the recursive representation works
 
 ```text
 text -> BPE IDs -> L1 coordinates -> L2 coordinates -> language model
@@ -85,25 +76,27 @@ atomic prediction step for the model.
 
 ![Recursive coordinate layers](docs/assets/recursive_coordinates.svg)
 
-## Current Evidence
+## Earlier experiments
 
 The repository separates representation wins from modeling wins.
 
 | experiment | baseline tokens | coordinate tokens | ratio | saved | BPB result | exact |
 |---|---:|---:|---:|---:|---|---|
-| Apache logs, 10k rows, current implementation | 47,860 | 15,431 | 0.322 | 67.8% | preparation only | yes |
+| Apache logs, 10k rows, greedy builder | 47,860 | 15,431 | 0.322 | 67.8% | preparation only | yes |
 | TinyStories 100k, L2 16k research run | 404,056 | 206,215 | 0.510 | 49.0% | representation only | yes |
 | TinyStories 10k, paired native LM | 209,377 | 132,145 | 0.631 | 36.9% | 1.7% worse | yes |
+| Synthetic reasoning traces, 1k local gate | 9,867 | 4,071 | 0.413 | 58.7% | preparation only | yes |
+| Synthetic reasoning traces, 10k paired LM | 95,578 | 34,784 | 0.364 | 63.6% | 4.7% BPB win | yes |
 
 The paired 10k model generated `7.5%` more decoded bytes per second in that run,
 but used a larger vocabulary and trained more slowly per optimizer step. That is
 promising evidence, not a claim that coordinate training already beats BPE in
 every metric.
 
-All published values and their status are recorded in
+The earlier comparison is recorded in
 [`results/validated_results.json`](results/validated_results.json).
 
-## The Fair Metric
+## Scoring a chosen token sequence
 
 Token reduction alone is insufficient. A coordinate can shorten the sequence
 while making the next symbol harder to predict.
@@ -115,8 +108,9 @@ bits per original byte
     / ln(2)
 ```
 
-A coordinate model wins predictive efficiency only when its held-out bits per
-original byte is lower than the baseline on the same original bytes.
+This score uses one canonical tokenization. Alternative sequences can decode
+to the same text. It excludes model weights and table costs. State the budget,
+byte denominator and context policy before comparing scores.
 
 ![Compression and learnability balance](docs/assets/evaluation_balance.svg)
 
@@ -233,6 +227,46 @@ The prepared tokenizer and universe are cached in the output directory.
 Subsequent training runs load them directly and never rebuild the coordinate
 vocabulary.
 
+## Synthetic Math Corpus
+
+Generate a structured arithmetic corpus:
+
+```bash
+python make_math_dataset.py \
+  --output artifacts/math_synthetic/math_20000.jsonl \
+  --count 20000 \
+  --allow-negative
+```
+
+Then prepare and train it with:
+
+```bash
+python prepare.py \
+  --input artifacts/math_synthetic/math_20000.jsonl \
+  --output artifacts/math_synthetic_prepared \
+  --base-vocab-size 2048 \
+  --coordinate-layers 2 \
+  --nodes-per-layer 4096
+
+python train.py \
+  --data artifacts/math_synthetic_prepared \
+  --config configs/math_local.json \
+  --representation coordinate \
+  --output checkpoints/math_coordinate
+```
+
+The first local 20k probe reached `63.4%` fewer validation tokens with exact
+roundtrip. At 600 small-model steps, coordinate BPB was `4.8%` worse than the
+baseline, which makes this a useful learnability stress test rather than a
+final win claim.
+
+## Synthetic Reasoning Traces
+
+The short and long trace controls use `make_reasoning_trace_dataset.py`
+with seed 52 and either 1,000 or 10,000 rows. The tagged records include
+the problem, steps and final answer. See [the split counts and exact
+reconstruction checks](docs/minimum.md) for the full comparison.
+
 ## Python API
 
 ```python
@@ -311,9 +345,9 @@ What is established:
 
 - Coordinate encoding and decoding are lossless.
 - Recursive layers can reduce model-visible token count substantially.
-- A 49-52% TinyStories token reduction has been demonstrated.
-- Semantic initialization makes new coordinate embeddings easier to learn.
-- Decoded bytes per second is the correct generation-throughput metric.
+- At 19,893 total IDs, the revised 10k-discovery TinyStories table saved 50.54% of response positions against 4,096-ID BPE.
+- The pilot initialized new input and output rows using child averages.
+- Decoded bytes per second measures text throughput separately from accuracy.
 
 What remains open:
 

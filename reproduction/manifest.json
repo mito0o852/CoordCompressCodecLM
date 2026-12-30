@@ -1,0 +1,57 @@
+{
+  "title": "Lossless Recursive Tokenization and Adaptive Byte Coding",
+  "author": "Moustapha Oumar",
+  "manuscript_date": "2026-12-26",
+  "pdf_sha256": "8520c2df8a40f376adf743d95a8d5bd10e94a69a1fd7d13a2182480a1774874d",
+  "results_tex_sha256": "12a82ca39de2081e6ad991b44534557587be1c35447dde228450860492408cd7",
+  "reports": {
+    "archive_results": {
+      "path": "CoordCompressCodec/docs/archive_results.json",
+      "sha256": "8ec8a6669a4f7ae5a0bb8f546d8607bd9a6605f6dc0cc230de8f150226681f71"
+    },
+    "minimum_bytes": {
+      "path": "CoordCompressCodec/results/minimum_bytes.json",
+      "sha256": "73ae0710bbea6ae4afe5a1491eeb56eb6e8422b9ae088d07b27f0493bb6f3885"
+    },
+    "standard": {
+      "path": "CoordCompressCodecLM/outputs/minimum_tinystories.json",
+      "sha256": "a41b48d2c03587a005029ddc68b06b867b791d77dbd36aa0dbd57050232fe30b"
+    },
+    "scale": {
+      "path": "CoordCompressCodecLM/outputs/minimum_tinystories_scale.json",
+      "sha256": "4ebdea284ee692b0c83d3bb51a53327a04e676d956b38e2ac135f9a8987867dc"
+    },
+    "full": {
+      "path": "CoordCompressCodecLM/outputs/minimum_tinystories_full.json",
+      "sha256": "2e442dcef507de3eab5270f197294637e994fd326aa86c46d9206f998033aa8f"
+    },
+    "overlap": {
+      "path": "CoordCompressCodecLM/outputs/tinystories_overlap.json",
+      "sha256": "b475fa49461b681b22bab02ec87c3dd375574abde07e1541700b676386208e81"
+    },
+    "structured/pilot": {
+      "path": "CoordCompressCodecLM/results/minimum/pilot.json",
+      "sha256": "a3a735728563d02d06ddc33715ee70c44d7731a9c079ff2ac4f1c9f606a85632"
+    },
+    "structured/traces": {
+      "path": "CoordCompressCodecLM/results/minimum/traces.json",
+      "sha256": "560142272ab29dc58c70f3b8dfe4830013dad2a630e95907daa6e00053163384"
+    },
+    "structured/math": {
+      "path": "CoordCompressCodecLM/results/minimum/math.json",
+      "sha256": "8accfa9dfdc5200b8a2fb503365d7fb0b56f4de09595f301bbff4cd90039c373"
+    },
+    "structured/apache": {
+      "path": "CoordCompressCodecLM/results/minimum/apache.json",
+      "sha256": "90d99e4b68e331aa6617d79bcda64ffbb31692fb680444792dc76e2ed4941a4f"
+    },
+    "bpe_controls": {
+      "path": "CoordCompressCodecLM/results/minimum/bpe_controls.json",
+      "sha256": "033e33b383304bf67615d31125f99c0683e2e8fb9c5fddfa378a580f94717cd7"
+    },
+    "training": {
+      "path": "CoordCompressCodecLM/results/minimum/training.json",
+      "sha256": "997587f4253eff2abaa5c2d870a92b93f6ed91812c2afccebc86322b10511cd9"
+    }
+  }
+}
