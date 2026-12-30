@@ -22,6 +22,24 @@ Test whether the model truly wins.</strong>
 
 ---
 
+## Research paper
+
+[**Lossless Recursive Tokenization and Adaptive Byte Coding**](docs/recursive-compression.pdf)
+
+Moustapha Oumar · December 26, 2026 · 12 pages
+
+The paper compares token counts, prediction costs and lossless file sizes.
+The `research-findings` branch cited in Appendix A has been merged into `main`.
+The [experiment registry](results/experiment_registry.json) and
+[per-seed results](Obsidian/data/seed_replication_100k_l2_1k.csv) remain
+available here and in the [original research snapshot](https://github.com/mito0o852/CoordCompressCodecLM/tree/872b7a62a936b6f47290175ba45e071ce75e33a0).
+
+The [earlier draft](paper/README.md) covers the language-model experiments.
+The companion [CoordCompressCodec repository](https://github.com/mito0o852/CoordCompressCodec)
+also hosts the same 12-page manuscript.
+
+## Overview
+
 CoordCompressCodecLM is a research framework for training and evaluating
 language models on lossless recursive coordinate tokens.
 

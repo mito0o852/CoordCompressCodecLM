@@ -1,5 +1,9 @@
 # CoordCompressCodecLM Paper Draft
 
+This directory preserves the earlier language-model study. Read the
+[December 26, 2026 manuscript](../docs/recursive-compression.pdf) for the
+combined tokenization and adaptive byte coding experiments.
+
 This directory contains an arXiv-style LaTeX draft for the recursive coordinate
 token compression experiments.
 
@@ -37,5 +41,5 @@ The core numbers come from:
 - `../results/convergence_analysis_tinystories_100k.md`
 - `../results/lr_schedule_stress_test_tinystories_100k_l2_1k.md`
 
-The draft is based on `https://github.com/mito0o852/CoordCompressCodecLM`,
-branch `research-findings`, commit `0879187`.
+The draft uses [commit 0879187](https://github.com/mito0o852/CoordCompressCodecLM/commit/08791871b9a78cd7f83ea612d45c1fb8a3fa641b)
+from the former `research-findings` branch. That history is now on `main`.
